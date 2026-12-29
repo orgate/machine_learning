@@ -1,0 +1,25 @@
+<run-directory>/source/CoordinateAugment.lean:29:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.flip_twice':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/CoordinateAugment.lean:34:8: warning: automatically included section variable(s) unused in theorem '_private.CoordinateAugment.0.Paper04.StarModel.coords_term':
+  [Fintype V]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/CoordinateAugment.lean:97:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.zero_reachable':
+  [Fintype V]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/CoordinateAugment.lean:101:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.flip_empty':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.StarModel.coords_reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.coords_univ_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]

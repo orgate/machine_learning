@@ -1,0 +1,8 @@
+'Paper04.StarModel.maximum_blocks_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.reachable_iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.commonOdd_from_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.deepest_hole_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.radius_certificate_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.residual_radius_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.universal_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.monotone_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+PASS: 600 constructive deepest-hole/period comparisons; 2432 projected-rank queries; 446 nontrivial period groups; seed=20261204
+Worked example r=4: {'rank': 2, 'defect': 2, 'target': 14, 'period_basis': [1], 'normal_basis': [2, 4, 8], 'queries': 4}

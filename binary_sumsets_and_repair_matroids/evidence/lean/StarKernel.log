@@ -1,0 +1,5 @@
+'Portfolio.star_missing' does not depend on any axioms
+'Portfolio.star_radius' does not depend on any axioms
+'Portfolio.star_repairs' does not depend on any axioms
+'Portfolio.rankTwoFormulaStar' does not depend on any axioms
+'Portfolio.holeRepair' depends on axioms: [propext, Classical.choice, Quot.sound]

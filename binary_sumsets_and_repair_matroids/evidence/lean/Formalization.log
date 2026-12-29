@@ -1,0 +1,2 @@
+'GraphicRepair.parity_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.repair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

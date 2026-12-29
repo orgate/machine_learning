@@ -1,0 +1,8 @@
+'GraphicRepair.parity_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.parity_mismatch.{u_1} {V : Type u_1} (s : Finset V) (x y : V → GraphicRepair.F)
+  (h : GraphicRepair.parity s x ≠ GraphicRepair.parity s y) : ∃ v ∈ s, x v ≠ y v
+'GraphicRepair.repair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.repair_lower_bound.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype I] [DecidableEq V] (s : I → Finset V)
+  (R : Finset V) (x y : V → GraphicRepair.F) (disj : ∀ (i j : I), i ≠ j → Disjoint (s i) (s j))
+  (h : ∀ (i : I), GraphicRepair.parity (s i) x ≠ GraphicRepair.parity (s i) y) (cover : ∀ (v : V), x v ≠ y v → v ∈ R) :
+  Fintype.card I ≤ R.card

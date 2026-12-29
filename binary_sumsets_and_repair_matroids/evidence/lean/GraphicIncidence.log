@@ -1,0 +1,37 @@
+<run-directory>/source/GraphicIncidence.lean:123:8: warning: automatically included section variable(s) unused in theorem '_private.GraphicIncidence.0.GraphicIncidence.component_eq':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/GraphicIncidence.lean:134:8: warning: automatically included section variable(s) unused in theorem '_private.GraphicIncidence.0.GraphicIncidence.pick_mem':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/GraphicIncidence.lean:148:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+<run-directory>/source/GraphicIncidence.lean:177:0: warning: automatically included section variable(s) unused in theorem 'GraphicIncidence.label_graphAnchor':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/GraphicIncidence.lean:195:0: warning: automatically included section variable(s) unused in theorem 'GraphicIncidence.parity_add':
+  [DecidableEq V]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/GraphicIncidence.lean:199:0: warning: automatically included section variable(s) unused in theorem 'GraphicIncidence.parity_delta':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'GraphicIncidence.connected_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.edgeSum_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.link_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.even_edgeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.edgeSum_iff_blockParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.edgeSum_iff_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.representative_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.span_iff_graph_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicIncidence.fiber_iff_component' depends on axioms: [propext, Classical.choice, Quot.sound]

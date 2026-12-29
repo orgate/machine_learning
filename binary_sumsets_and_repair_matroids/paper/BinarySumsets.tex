@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Deepest holes and repair matroids of graphic and low-symplectic-rank binary sumsets},pdfauthor={Alfred Ajay Aureate Rajakumar}}
+\author{Alfred Ajay Aureate Rajakumar\thanks{Independent Researcher. Correspondence: \href{mailto:aar653@nyu.edu}{\texttt{aar653@nyu.edu}}.}}
+\date{}
+\title{Deepest holes and repair matroids of graphic and low-symplectic-rank binary sumsets}
+\begin{document}
+{\renewcommand{\textasteriskcentered}{\ensuremath{\ast}}\maketitle}
+\begin{abstract}
+Consider a binary sumset formed by choosing one vector, possibly zero, from each of several finite sets. We determine its farthest points and the coordinate changes that suffice to reach it in two cases. For reduced incidence stars, the deepest points form a coset of the translation stabilizer. Their minimum repairs are the bases of a contracted Rado matroid whose rank measures the exact decrease in covering radius when coordinates become free. Every deepest point maximizes the optimal repair cost simultaneously for all inclusion-monotone costs. For choices $\{0,a_i,b_i\}$ spanning the ambient space, suppose the alternating matrix $\sum_i(a_i b_i^{\mathsf T}+b_i a_i^{\mathsf T})$ has rank at most two. The sumset then fills the space or omits exactly one affine coset. We give an explicit quadratic expression for a representative of the omitted coset and a deterministic polynomial-time reconstruction algorithm. Both arguments use independent transversals. We give kernel-checked Lean proofs of the principal structural statements.
+\end{abstract}
+\noindent\textbf{Keywords.} Binary sumsets, independent transversals, covering radius, parity orientations, alternating forms.\\
+\textbf{MSC 2020.} 05B35, 05C65, 11P70.
+
+\section{Introduction}
+Suppose a target can be changed by flipping any subset of designated bits. Which sets of bits are sufficient to correct every target? Can the same target be worst for all choices of nonnegative bit prices? These questions depend on more than the covering radius. They require a description of the targets attaining that radius and of all their possible corrections.
+
+For a finite list of sets $S_i$ in a binary vector space, each containing zero, write $R=\sum_i S_i$. An independent partial transversal takes independent vectors from distinct sets. Write $\rho$ for its maximum cardinality and $W_F$ for the span of a maximum transversal $F$. The structural starting point is that $R$ is a union of the spaces $W_F$. The intersection of these spaces always consists of translation periods. Equality can fail even for three small sets, as the example in Section~12 shows.
+
+For graphic choices we prove equality and identify all farthest points (Theorem~\ref{thm:coset}). The algorithm in Theorem~\ref{thm:construct} computes the coset using at most one projected transversal query per coordinate. Theorems~\ref{thm:universal}--\ref{thm:monotone} identify the common correction structure. For binary pairs the key is a different certificate. A quadratic functional on the dual becomes linear after a rank-two correction. The resulting vector lies outside every maximum span whenever the transversal has positive defect (Theorem~\ref{thm:pairs}). Its coset describes every missing point. The pair hypothesis allows non-graphic vectors, while the graphic results allow stars with arbitrarily many choices.
+
+There is substantial relevant prior work. Rado's independent-representative theorem \cite{rado}, hypergraphic matroids \cite{fkk}, and the parity-orientation theorem of Kir\'aly and Szab\'o \cite{ks} already imply the basic unweighted radius formula. In particular the latter supplies a more general target-specific mismatch formula; Section~\ref{sec:prior} gives its precise relation to this model. Minimum-cardinality feasible sets of delta-matroids are classical lower-matroid bases \cite{bouchet}. We therefore do not claim novelty for these facts. For graphic choices we refine these results into a deepest-hole coset, a concrete projected-rank construction, and an identification of the universal correction family with the spanning sets of a specific contracted Rado matroid, together with the resulting residual-radius and monotone-cost statements.
+
+\section{Definitions and notation}
+\paragraph{Binary choices.}
+Write $[k]=\{1,\ldots,k\}$, with $[0]=\varnothing$, and work over the field $\F$. A gate $i$ offers a finite set $S_i\subseteq\F^r$ containing zero. For a finite gate set $G$, the reachable set is
+\[
+ R=\sum_{i\in G}S_i=\Bigl\{\sum_{i\in G}x_i:x_i\in S_i\ \text{for every }i\Bigr\}.
+\]
+The sum over an empty family is $\{0\}$. For sets $A,B$ we use $A+B=\{a+b:a\in A,b\in B\}$. An independent partial transversal chooses one vector from each gate of some $J\subseteq G$ so that the chosen vectors are linearly independent. Occurrences at distinct gates are distinguished even if their vectors coincide. A transversal is \emph{full} if $J=G$, \emph{maximum} if $|J|$ attains the largest possible value $\rho$, and \emph{maximal} if no vector from an unused gate can be added while keeping independence. A maximum transversal is maximal, but the converse need not hold. We write $W_F$ for the span of the representatives of $F$ and $d=r-\rho$ for the defect.
+
+\paragraph{Rank and contraction.}
+For $J\subseteq G$ put $U_J=\operatorname{span}(\bigcup_{i\in J}S_i)$. The Rado matroid on $G$ has as independent sets the subfamilies admitting independent representatives. Its rank on $A\subseteq G$ is the maximum size of an independent partial transversal in $A$. We use the rank formula
+\begin{equation}\label{eq:rado}
+ r_{\mathcal R}(A)=\min_{J\subseteq A}\bigl(|A\setminus J|+\dim U_J\bigr).
+\end{equation}
+This follows from Rado's independent-representative theorem \cite{rado}. Indeed each candidate bounds the size from above. For the reverse bound put $s=\max_{J\subseteq A}(|J|-\dim U_J)$. In a direct summand of dimension $s$ add the same $s$ basis vectors as options to every gate of $A$. Each nonempty subfamily $J$ now spans dimension at least $|J|$. Rado's theorem gives a full independent transversal, at most $s$ of whose choices lie in the extra summand. Discarding those choices proves \eqref{eq:rado}.
+
+For a matroid $M$ on $E$, write $r_M(J)$ for the largest size of an independent subset of $J$. A set $B$ is a basis if $|B|=r_M(B)=r_M(E)$, and a set spans if it contains a basis. Contracting $C\subseteq E$ gives the rank $r_{M/C}(J)=r_M(C\cup J)-r_M(C)$ for $J\subseteq E\setminus C$. This convention includes dependent $C$.
+
+\paragraph{Graphic choices.}
+In Sections~2--12 let $V=\{0,1,\dots,r\}$ with root $0$. Write $e_0=0$ and $e_1,\dots,e_r$ for the standard basis of $\F^r$. For $i=1,\dots,g$, fix a center $c_i\in V$ and a possibly empty set of distinct neighbors $N_i\subseteq V\setminus\{c_i\}$ of arbitrary size. The local choices are
+\[
+ S_i=\{0\}\cup\{e_{c_i}+e_v:v\in N_i\},\qquad R=\sum_i S_i.
+\]
+Here $G=[g]$ and $[r]$ indexes the nonroot coordinates. Each nonzero option represents an edge of a star in reduced incidence coordinates, with the root coordinate deleted. An edge family is independent precisely when it is a forest. Indeed a cycle sums to zero, including a parallel pair, and any nonempty forest has a nonroot leaf whose coordinate occurs in exactly one of its edges. A \emph{rootless component} is a connected component missing vertex $0$; isolated nonroot vertices count.
+
+\paragraph{Distance and repairs.}
+For $J\subseteq[r]$ write $e(J)=\sum_{j\in J}e_j$ and $E_J=\operatorname{span}\{e_j:j\in J\}$. A repair of $x$ is a support $J$ with $x+e(J)\in R$. A universal set $J$ admits a repair $B\subseteq J$ for every $x$, equivalently $R+E_J=\F^r$. For instance, for $R=\{00,11\}$ the set of both coordinates is universal, but flipping both in $10$ gives $01$, which is still missing. 
+
+For a target $x$, set $\operatorname{dist}(x,R)=\min_{y\in R}\operatorname{wt}(x+y)$, where $\operatorname{wt}$ counts nonzero coordinates. The covering radius $\operatorname{rad}(R)$ is the maximum of this distance over $x\in\F^r$, and any maximizer is called a deepest target. The coordinate system is fixed throughout the graphic argument. Even for linear codes the Tutte polynomial of the associated matroid need not determine the covering radius \cite{radius}.
+\section{Span-preserving augmentation}
+\begin{lemma}[Span-preserving completion]\label{lem:complete}
+For any finite binary choice family as above, every independent partial transversal can be replaced by a maximum one whose span contains the original span. Consequently $R=\bigcup_F W_F$, where $F$ ranges over maximum transversals.
+\end{lemma}
+\begin{proof}
+Let $I$ be the current transversal and $U=\operatorname{span} I$. Use the gates as vertices of a directed graph and start a breadth-first search from all unused gates. A gate offering a vector outside $U$ is terminal. Each vector in $U$ offered by gate $i$ gives an arc from $i$ to each used gate whose representative has nonzero coefficient in the unique expansion of that vector in $I$.
+
+On a shortest path $i_0,\ldots,i_k$ to a terminal, remove the representatives of $i_1,\ldots,i_k$. For $0\le j<k$ assign to $i_j$ a vector witnessing its arc to $i_{j+1}$. On the removed representatives in path order the coefficient matrix is triangular with diagonal one, since an arc to a later representative would shorten the path. The replacements and untouched vectors therefore form a basis of $U$. An outside vector from $i_k$ increases the size by one. For $k=0$ this is a direct insertion.
+
+If no terminal is reachable, let $A$ be the reached gates and $I_A$ their selected representatives. Every option in $A$ lies in $\operatorname{span} I_A$, since otherwise a terminal or an arc leaving $A$ would exist. Every gate outside $A$ is occupied. Thus any independent partial transversal has size at most $|I_A|+|G\setminus A|=|I|$. Repeating the augmentation until this stopping condition proves the assertion about spans.
+
+For $y\in R$, choose a basis from the nonzero vectors in a representation of $y$. It is an independent partial transversal and its span contains $y$. Completion gives $y\in W_F$ for a maximum $F$. Conversely the coefficients in any binary linear combination of representatives are zero or one, and zero is available at every gate. Thus $W_F\subseteq R$.
+\end{proof}
+\section{Covering radius under a full transversal}
+Throughout Sections~4 and~5 assume the graphic gates admit a full independent transversal, so that $\rho=g$ and $d=r-g$. Write $\mathbf 1$ for the all-ones vector in the nonroot coordinates.
+\begin{theorem}[Full-transversal radius]\label{thm:full}
+The covering radius of $R$ is $d$, attained by
+\[
+ h_*=\mathbf1+\sum_{i=1}^g e_{c_i}.
+\]
+\end{theorem}
+\begin{proof}
+Any full transversal spans a $g$-dimensional space. Extend its basis by $d$ standard coordinate vectors. Every target is the sum of a reachable vector and at most $d$ coordinate vectors, giving the upper bound.
+
+Now take any $y\in R$ and a full transversal forest $F$ whose span contains $y$. It has $r+1-g=d+1$ connected components, exactly $d$ not containing the root. For every rootless component $K$, the coordinate sum of $y$ on $K$ is zero because every forest edge has zero or two endpoints there. The coordinate sum of $h_*$ is $|K|$ plus the number of gate centers in $K$, modulo two. Each gate contributes exactly one forest edge, and an edge lies in $K$ exactly when its center does. A tree component has $|K|-1$ edges, so this sum is one. Thus $h_*+y$ contains at least one nonzero coordinate in each of the $d$ disjoint rootless components. Its weight is at least $d$, proving equality.
+\end{proof}
+\section{Minimum repairs form matroid bases}
+We first consider repairs of the target $h_*$ in Theorem~\ref{thm:full}. Its minimum repair size is $d$.
+\begin{theorem}[Minimum repairs under a full transversal]
+For $|J|=d$, the following are equivalent:
+\begin{enumerate}
+\item $J$ is a repair;
+\item there exists a full transversal forest with exactly one vertex of $J$ in each rootless component and none in the root component;
+\item some full transversal together with $\{e_j:j\in J\}$ is a basis of $\F^r$.
+\end{enumerate}
+Moreover the size-$d$ repairs are the bases of a matroid on the coordinate set.
+\end{theorem}
+\begin{proof}
+A repair witness lies in a full forest span. The previous parity argument forces a repair coordinate in each rootless component, giving condition 2. Conversely, the span of a forest's reduced incidence vectors is exactly the subspace satisfying even coordinate sum on every rootless component: these constraints are independent and give dimension $g$, equal to the forest edge rank. Condition 2 therefore ensures $h_*+\sum_{j\in J}e_j$ is in the span. It is equivalent to condition 3 because adding an edge from the root to each selected vertex completes the forest to a spanning tree precisely when each rootless component is attached once.
+
+Apply Rado's independent-representative matroid construction \cite{rado} on ground elements consisting of the $g$ gate classes and $r$ singleton coordinate classes, with incidence vectors as the underlying linear matroid (use separate occurrences for repeated vectors). A ground subset is independent when its classes admit independent representatives. The $g$ gate elements form an independent set. Contract them. The resulting matroid has rank $r-g=d$, since standard coordinate vectors extend a full transversal to a basis. Its bases are precisely the coordinate sets in condition 3.
+\end{proof}
+For nonnegative coordinate costs, matroid greedy finds a minimum-cost size-$d$ repair, using matroid intersection for independence queries. Any larger repair $J'$ has a witness forest and contains a coordinate in each rootless component; choosing one in each gives a size-$d$ repair contained in $J'$. Nonnegativity therefore makes the greedy optimum globally minimum-cost among repairs. The collection of all larger repairs need not be the collection of spanning sets of this matroid.
+\section{General star choices without a full transversal}
+Write $\rho$ for the maximum cardinality of an independent partial transversal and $d=r-\rho$.
+\begin{theorem}[Generalized radius and repair theorem]\label{thm:general}
+For arbitrary star sizes and without the full-transversal hypothesis, $\operatorname{rad}(R)=d$. A worst-case target $h_*$ can be constructed in polynomial time such that its size-$d$ repairs are the bases of a matroid. Every repair of $h_*$ contains a size-$d$ repair, and for nonnegative additive coordinate costs a minimum-cost repair of $h_*$ is obtainable by greedy optimization.
+\end{theorem}
+\begin{proof}
+Let $U_J$ denote the span of all offered vectors in a family $J$ of gates, and put $s=\max_J(|J|-\dim U_J)$. Rado's formula gives $\rho=g-s$. Choose $T$ a maximizer of largest cardinality. Such a set is unique because dimension is submodular, so the surplus $|J|-\dim U_J$ is supermodular and the union of any two maximizers is a maximizer. The maximum surplus within $T$ is exactly $s$ because it is attained by $T$ and no subfamily has larger surplus. Its transversal rank is $|T|-s=\dim U_T$. Therefore the gates of $T$ fill $U_T$: every vector of $U_T$ is a binary combination of independent representatives drawn from distinct gates.\par
+Contract the graph containing every offered edge of $T$. Define the quotient map $\pi$ by sending an original coordinate $e_v$ to the coordinate of its contracted component, or zero for the root component. Its kernel is $U_T$: tree edges span all even component-parity vectors, with no parity restriction on the reduced root component. Let $Q$ be the sumset of the remaining projected gates. They still offer star choices, with duplicate edges and loops removed; by kernel saturation $R=\pi^{-1}(Q)$. If $K$ is any nonempty remaining family, maximality of the cardinality of $T$ implies $|T\cup K|-\dim U_{T\cup K}<s$, or $\dim\pi(U_K)>|K|$. Rado therefore supplies a full transversal of the remaining $g'=g-|T|$ gates. The quotient dimension is $r'=r-\dim U_T$, and $r'-g'=d$. The case of an empty remaining family is included.\par
+The projection $\pi$ is Hamming-weight nonincreasing. Conversely a quotient error can be lifted with the same weight by choosing one original nonroot coordinate per nonzero quotient coordinate. It follows, using $R=\pi^{-1}(Q)$, that for every target $h$,
+\[
+\min_{y\in R}\wt(h+y)=\min_{z\in Q}\wt(\pi(h)+z).
+\]
+Theorem~\ref{thm:full} applies to $Q$, with its explicit worst-case target $h'_*$. Lift it arbitrarily to $h_*$. This proves equality of the radii.\par
+An original size-$d$ repair must project without weight loss, since the quotient distance is $d$. Thus it selects no vertex in the contracted root component, and at most one in each other component. Its selected components must form a quotient repair basis, and this condition suffices. Consequently the original repair bases are exactly the bases of the matroid obtained from the quotient repair matroid by replacing every coordinate by its original fiber of parallel copies and adding loops for the root component (copies of quotient loops also remain loops). For an arbitrary larger repair, project it and select a minimum repair from the projected support using a witness forest in the quotient. Each retained quotient coordinate has a nonempty original fiber in the repair. Choose one original element per retained coordinate. This yields a size-$d$ repair contained in the original one, so nonnegative costs justify greedy optimization among bases.\par
+The gate-duplication procedure after Proposition~\ref{prop:saturation} finds $T$ by polynomially many rank queries. That procedure uses only \eqref{eq:rado} and the gate spans. Lemma~\ref{lem:complete} supplies the rank algorithm. The contraction, target lifting and greedy basis selection with rank queries therefore take polynomial time for explicitly listed gates and rational coordinate costs.
+\end{proof}
+The generalized theorem identifies a matroid of minimum repairs for a particular deepest target. Sections~\ref{sec:prior}--\ref{sec:universal} show that all deepest targets have the same repairs and establish the weighted radius as a special case of a stronger monotone-cost theorem.
+
+\section{Relation to classical parity-constrained orientations}\label{sec:prior}
+Gates with no nonzero option can be omitted from the orientation calculation. A singleton hyperedge always has its center as head, so removing it changes both the center sum and the internal-edge count in its part by one modulo two. Neither the displayed mismatch nor the crossing count changes.
+Let $A_i=\{c_i\}\cup N_i$ be the hyperedge associated to gate $i$, and let $a=\sum_i e_{c_i}$. An orientation in the head-selection convention picks $v_i\in A_i$. Its head-degree parity vector, with the root coordinate omitted, is $a+y$ where $y=\sum_i(e_{c_i}+e_{v_i})\in R$. Thus our unweighted target distance is a parity-orientation mismatch problem with the root parity unspecified.
+
+For a partition $\mathcal P$ of $V$, let $m_K$ be the number of hyperedges contained in part $K$, and let $q(\mathcal P)=g-\sum_K m_K$ count the crossing hyperedges. Write $K_0$ for the part containing the root. For $h\in\F^r$, set
+\[
+ o_h(\mathcal P)=\#\{K\in\mathcal P\setminus\{K_0\}:\
+           \sum_{v\in K}(h+a)_v +m_K=1\pmod2\}.
+\]
+\begin{proposition}[Consequence of Kir\'aly--Szab\'o]
+The unweighted distance of an arbitrary target is
+\[
+ \operatorname{dist}(h,R)=\max_{\mathcal P}\bigl(o_h(\mathcal P)-q(\mathcal P)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Apply Theorem 2.2 of \cite{ks} with zero connectivity requirement, using its report numbering. For a full specified parity set $T$, the mismatch distance is the maximum, over partitions, of the number of parts with $|K\cap T|+m_K$ odd minus $q(\mathcal P)$. The value for a given partition has parity $|T|+g$ because $q+\sum m_K=g$. Complete the prescribed nonroot parities at the root in both possible ways. For any partition the two deficiency values are $b$ and $b+1$, where $b=o_h(\mathcal P)-q(\mathcal P)$; the root bit determines which value has even and which odd parity. For the completion with $|T|+g$ even the value is the smallest even integer at least $b$, and for the other completion it is the smallest odd integer at least $b$. Both rounding maps are monotone, so maximizing over partitions and then taking the smaller of the two maxima gives $\max_{\mathcal P} b$. Taking the smaller full mismatch distance is exactly ignoring the mismatch at the root.
+\end{proof}
+The hypergraphic-matroid rank formula \cite{fkk} gives
+\[
+ \rho=\min_{\mathcal P} (|V|-|\mathcal P|+q(\mathcal P)).
+\]
+Indeed all pair incidence vectors within a hyperedge have the same span as its star vectors; Rado's theorem therefore gives identical independent-transversal ranks for the two choice families. For each fixed partition the maximum of $o_h$ over all $h$ is $|\mathcal P|-1$, since nonroot parts are disjoint and nonempty. Maximizing the distance formula over $h$ recovers $r-\rho$. This provides an independent derivation of the unweighted radius; its novelty is not asserted here.
+
+There is also a standard delta-matroid interpretation. Given two head assignments, for each gate on which they differ draw an edge from its first head to its second. The odd-degree vertices of the resulting multigraph are exactly the differing full parity positions. From any odd-degree vertex a path to another odd-degree vertex exists in its component. Switching the head choice on the path changes just the two endpoints' parities. After puncturing at the root this gives the symmetric-exchange axiom (allowing a single toggle when the second endpoint is the root). Thus the reduced feasible support family, and every translation of it, is a delta-matroid. Its minimum feasible supports are already known to form a matroid \cite{bouchet}. Below we identify a single matroid for \emph{all} deepest targets and for universal repair.
+
+\section{Maximum forests and an abstract parity-block theorem}
+Let $\mathcal F$ be the nonempty family of maximum independent partial transversals in the original graph, viewed as forests with $\rho$ edges. By Lemma~\ref{lem:complete} and the component parity description of forest spans,
+\begin{equation}\label{eq:forestunion}
+ R=\bigcup_{F\in\mathcal F} W_F,\qquad
+ W_F=\{x:\sum_{v\in K}x_v=0\text{ for each rootless component }K\text{ of }F\}.
+\end{equation}
+A second construction of a deepest target uses the stopping certificate $A,I_A$ from Lemma~\ref{lem:complete}.
+For the graphic model let $T$ be the forest of selected edges in $A$, let $b$ be its number of rootless components, and write $q=|G\setminus A|$. Since $|I_A|=\rho-q$, we have $b=r-|I_A|=d+q$. Every offered edge of a gate in $A$ has its endpoints in a common component of $T$, by the incidence-span parity characterization. Choose one nonroot vertex $u_K$ in each rootless component $K$ of $T$ and define
+\[
+ h_0=\sum_{K}e_{u_K}+\sum_{i\notin A}e_{c_i}.
+\]
+For any reachable $y$, express each gate choice by a head $v_i$ (allowing $v_i=c_i$). In $h_0+y$, each gate in $A$ contributes even parity to every rootless component of $T$. For the other $q$ gates the center terms cancel, leaving at most $q$ head contributions. Thus at least $b-q=d$ rootless components retain odd parity, and $\operatorname{wt}(h_0+y)\ge d$. The general upper bound follows by extending any maximum independent transversal by coordinate vectors. This gives a second proof of the radius and constructs one deepest target using a terminal-search certificate, without a submodular minimization algorithm. The Lean proof constructs the corresponding tight partition by rank-preserving exchanges.
+
+Each maximum transversal forest has exactly $d=r-\rho$ rootless components, including isolated nonroot vertices. For each $F$ the distance from $x$ to $W_F$ is exactly the number of those components on which $x$ has odd parity: one coordinate flip in each such component suffices, and at least one is necessary. The root component imposes no condition.
+
+\begin{lemma}[Parity-block mechanism]\label{lem:blocks}
+Let $X$ be a finite coordinate set, and let $\mathcal A$ be a nonempty family of collections of exactly $d$ pairwise disjoint nonempty subsets of $X$. Let $R_{\mathcal A}$ be the union, over collections $A\in\mathcal A$, of their parity-zero kernels. Suppose there is a common-odd target $h_*$ whose parity is one on every block in every collection. Then:
+\begin{enumerate}
+\item The radius is $d$, and the deepest targets are precisely the common-odd targets.
+\item The size-$d$ repairs of any deepest target are exactly the selectors obtained by choosing one coordinate from each block of one collection.
+\item Every repair of any deepest target contains such a selector. Every selector repairs any target by an appropriate subset of itself.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The distance to a single collection's kernel equals the number of its odd blocks by the disjointness argument above. Taking the minimum over collections proves the first statement. A deepest-target repair lying in a given kernel must flip an odd number of coordinates on each of its blocks. Select one of the flipped coordinates per block. This yields a size-$d$ repair contained in the original repair; a size-$d$ repair is itself such a selector. For any other target, flip exactly the selected coordinates belonging to its odd blocks of that collection. The result lies in the kernel.
+\end{proof}
+For the original graph, equation~\eqref{eq:forestunion} is an instance of the lemma. Existence of a common-odd target follows from Theorem~\ref{thm:general}. Its target has distance $d$, so every maximum forest kernel has distance $d$ from it. No full-transversal assumption is needed at this stage. The lemma also explains the weighted statement without any additional argument about lifting particular repairs through contractions.
+
+\section{All deepest holes are a single period coset}
+Define the translation stabilizer (period group) by
+\[
+ P(R)=\{w\in\F^r:R+w=R\},\qquad L=\bigcap_{F\in\mathcal F}W_F.
+\]
+Both are linear subspaces. The inclusion $L\subseteq P(R)$ follows immediately from \eqref{eq:forestunion}.
+\begin{theorem}[Deepest-hole coset]\label{thm:coset}
+For any deepest target $h_*$,
+\[
+ \{h:\operatorname{dist}(h,R)=d\}=h_*+L=h_*+P(R),
+ \qquad P(R)=L.
+\]
+All deepest targets have exactly the same complete family of repair supports (not only their minimum-size repairs).
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:blocks}, a target $h$ is deepest exactly when its parity on every rootless block of every maximum forest is one. Subtracting the equations for $h_*$, equivalently adding them over $\F$, gives the homogeneous equations defining $L$. Thus the deepest-hole set is $h_*+L$. Every translation period preserves all Hamming distances to $R$ and in particular sends a deepest target to another deepest target. Hence $h_*+P(R)\subseteq h_*+L$, which proves the opposite inclusion of the two subspaces. Finally $h_*+w+e\in R$ iff $h_*+e\in R$ for every $w\in P(R)$ and every error vector $e$, proving the last assertion.
+\end{proof}
+This gives a compact description of the entire set of deepest holes by a single vector and a basis of a linear subspace, even if there are exponentially many maximum forests or deepest targets.
+
+\section{Constructing the coset by projected rank queries}
+Let $\rho_w$ denote the maximum independent-transversal rank of the choices after quotienting by $\langle w\rangle$, for $w\ne0$. A maximum forest has span of dimension $\rho$. Its projected span has dimension $\rho-1$ exactly when it contains $w$ and dimension $\rho$ otherwise. Moreover any independent projected transversal lifts to an independent original transversal. It follows that
+\begin{equation}\label{eq:ranktest}
+ w\in P(R)\quad\Longleftrightarrow\quad \rho_w=\rho-1,
+ \qquad w\notin P(R)\quad\Longleftrightarrow\quad\rho_w=\rho.
+\end{equation}
+In the first implication all maximum original spans contain $w$; the projected rank is at least $\rho-1$ by projecting any maximum forest and cannot equal $\rho$. In the second case the projection of a maximum forest avoiding $w$ is independent.
+
+\begin{theorem}[Constructive coset description]\label{thm:construct}
+A deepest target, a basis of $P(R)$, and a basis of its orthogonal complement consisting of rootless-component indicator vectors can be computed deterministically in polynomial time using at most $r$ projected independent-transversal queries returning witnesses in addition to one original rank computation.
+\end{theorem}
+\begin{proof}
+Maintain independent lists $D$ of certified periods and $N$ of component indicators, initially empty. The invariant is
+\[
+ \operatorname{span}D\subseteq P(R)\subseteq K=\ker N.
+\]
+If the outer spaces agree, stop. Otherwise choose a basis vector $w$ of $K$ outside $\operatorname{span}D$. If $\rho_w=\rho-1$, append $w$ to $D$. If $\rho_w=\rho$, lift a maximum projected transversal to a maximum forest $F$. Its span excludes $w$, so a rootless component indicator $n$ of $F$ satisfies $n^\mathsf T w=1$. Append $n$ to $N$. This row annihilates all periods and is independent of the previous rows since they annihilate $w$. Thus the invariant holds and $\dim K-\dim\operatorname{span}D$ drops by exactly one per query. It starts at $r$ and ends at zero. The empty ambient space needs no query. If $\rho=0$, only the second branch occurs.
+
+For completeness, write $m=\sum_i |S_i|$ for the number of offered vectors, with repeated occurrences counted separately. The implementation encodes each vector by at most $r$ bits and performs Gaussian elimination on the current independent representatives to decode membership and coefficient masks. A decoding takes at most $r$ pivot eliminations, and the coefficients and vectors each have at most $r$ bits. In one BFS each gate enters the queue at most once, at most $m$ offered vectors are inspected, and at most $r$ coefficients of each decoded vector need be scanned. Every augmentation increases cardinality by one; thus at most $r$ successful BFS rounds and one final failed search suffice for a maximum transversal. Rebuilding the elimination table takes at most $r^2$ vector XOR operations per round. For $w\ne0$, choose a coordinate $p$ with $w_p=1$; the map $x\mapsto x+x_pw$ has kernel $\langle w\rangle$, so implements the quotient using at most one XOR per vector. Lifting each selected projected vector needs only a scan of its original gate's choices. Rootless-component indicators are found by ordinary connected-component searches. Finally, Gaussian elimination computes each new nullspace basis and the affine solution. All these operations involve lists of polynomial size and bounded-length integers; with explicitly listed coordinates and gates the total bit cost is polynomial in $r+g+m$. There is no enumeration of assignments or maximum forests. These bounds concern the mathematical algorithm and straightforward deterministic implementations, not a machine-checked complexity analysis of Python's runtime. The affine equations $n^\mathsf T h=1$ for $n\in N$ are consistent, because a deepest target exists by Theorem~\ref{thm:general}. Their solution set is one coset of $P(R)$ and contains that target, so by Theorem~\ref{thm:coset} it is exactly the deepest-hole set. Solve these equations to obtain the desired representative. In particular this algorithm avoids the need to explicitly find a maximum-surplus gate family when constructing the target, though the contraction proof supplies its existence.
+\end{proof}
+
+\begin{proposition}[Direct description by saturation]\label{prop:saturation}
+Let $T$ be the largest maximizer of $|J|-\dim U_J$ as in Section~6. Then $P(R)=U_T$.
+\end{proposition}
+\begin{proof}
+The surplus is supermodular, so the union of all maximizers is the unique largest one. For $w\ne0$, quotienting by its line increases the surplus of $J$ by exactly one if $w\in U_J$, and by zero otherwise. Thus its maximum increases exactly when $w\in U_T$. Rado's formula and \eqref{eq:ranktest} give the result. Zero belongs to both sides.
+\end{proof}
+One can recover $T$ by duplicating each gate separately and testing whether the maximum transversal rank stays unchanged. Indeed the maximum surplus increases by one exactly when a maximizing family contains that gate. In one direction duplicate it in the maximizing family. Conversely, a family achieving the increase must contain both copies, since otherwise it gives the same surplus in the original instance. Removing one copy gives an original maximizer. This also gives the period space and, by Section~6, a deepest target without a separating-row loop.
+
+\section{Universal coordinates, contracted rank, and monotone costs}\label{sec:universal}
+Recall that $J$ is universal if $R+E_J=\F^r$. Let $M$ denote the repair matroid of Theorem~\ref{thm:general} and $\mathcal B$ its bases.
+\begin{theorem}[Universal repair]\label{thm:universal}
+The following are equivalent: $J$ is universal; $J$ contains a size-$d$ repair of any fixed deepest target; $J$ spans $M$. In particular the inclusion-minimal universal sets are exactly the bases of $M$.
+\end{theorem}
+\begin{proof}
+Universality supplies a repair of $h_*$ supported on a subset of $J$. By Lemma~\ref{lem:blocks} it contains a size-$d$ repair, hence a basis of $M$. Conversely every such basis is a selector and can repair every target by a subset. The spanning-set characterization is the definition of matroid spanning sets. Minimality then follows from containment of a basis.
+\end{proof}
+A direct description of $M$ avoids a separate parallel-lift construction. Form the Rado matroid on all original gate classes $G$ and singleton coordinate classes $[r]$. Its rank is $r$ and the gate restriction has rank $\rho$. Contract the entire gate set $G$ (which may be dependent). A coordinate set $B$ of size $d$ is a basis of the contraction iff some independent representative set for $G\cup B$ has rank $r$. Such a set must include all $d$ singleton coordinates and $\rho$ gate representatives, since each side can supply at most those numbers. The corresponding maximum forest is completed to a tree by joining the root to the selected coordinates, precisely the selector condition. Thus this contraction is exactly $M$. This argument includes zero rank and the empty basis cases.
+
+For arbitrary $J$, let $\rho(J)$ be the maximum independent-transversal rank when the singleton choices $\{0,e_j\}$ for $j\in J$ are appended to the original gates. The contraction rank formula gives
+\begin{equation}\label{eq:matrank}
+ r_M(J)=\rho(J)-\rho.
+\end{equation}
+\begin{theorem}[Residual radius rank profile]
+For every $J\subseteq[r]$,
+\[
+ \operatorname{rad}(R+E_J)=d-r_M(J)=r-\rho(J).
+\]
+Every original deepest target attains this residual radius for every $J$. Thus the entire set function of radius reductions by free coordinates is the rank function of $M$.
+\end{theorem}
+\begin{proof}
+The distance from $h$ to $R+E_J$ equals the minimum of $|B'\setminus J|$ over repair supports $B'$ of $h$, since all flips inside $J$ are free. For a deepest target the minimum is attained by a basis, as every repair contains a basis and the cost is inclusion-monotone. Its value is $d-\max_{B\in\mathcal B}|B\cap J|=d-r_M(J)$ by basis extension in a matroid. For any other target an optimal deepest-target basis contains a repair, so the same value upper-bounds its distance. Equation~\eqref{eq:matrank} gives the final equality. Equivalently the radius equality follows by appending the singleton stars and applying Theorem~\ref{thm:general}; the present argument also identifies the common maximizing targets.
+\end{proof}
+
+\begin{theorem}[Arbitrary monotone repair costs]\label{thm:monotone}
+Let $c:2^{[r]}\to\mathbb R$ be any inclusion-monotone cost, not necessarily additive. Define $D_c(h)=\min\{c(J):h+\sum_{j\in J}e_j\in R\}$. Then for every deepest target $h_*$,
+\[
+ \max_h D_c(h)=D_c(h_*)=\min_{B\in\mathcal B}c(B).
+\]
+\end{theorem}
+\begin{proof}
+Every repair of $h_*$ contains a basis and every basis is itself a repair. Hence the monotone cost minimum is exactly the basis minimum. Every basis contains a repair of any target by Theorem~\ref{thm:universal}; choosing a minimum-cost basis gives the universal upper bound. No greedy algorithm for arbitrary monotone costs is asserted: the polynomial-time optimization statement in the additive case uses the matroid greedy theorem specifically.
+\end{proof}
+The common maximizing target is independent of the cost function. Zero-cost coordinates, additive weights, and nonnegative penalties for specified coordinate pairs are examples. The cost theorem can also be read as a containment certificate: any error support repairing a deepest target contains an error support repairing each other target.
+
+\section{Worked example and limits}
+Take $r=4$ with root $0$ and stars $S_1=S_2=\{0,e_1\}$ and $S_3=\{0,e_2,e_3\}$. Here $g=3$, $\rho=2$, and $d=2$. The reachable set consists of an arbitrary first bit, either zero or exactly one of bits 2 and 3, and a zero fourth bit. It has six vectors, encoded by the masks $0,1,2,3,4,5$. Its deepest targets are $e_2+e_3+e_4$ and $e_1+e_2+e_3+e_4$, one coset of $\langle e_1\rangle$. The two repair bases are $\{2,4\}$ and $\{3,4\}$. Thus the weighted radius is $c_4+\min(c_2,c_3)$ for nonnegative additive weights. Coordinates 1 and 4 are, respectively, a loop and a coloop of the repair matroid. Making coordinate 2 free reduces the radius to one; making both 2 and 3 free still leaves radius one; making 2 and 4 free makes the radius zero. This illustrates why counting free coordinates alone is insufficient.
+
+The following example shows that the conclusions fail for unrestricted binary choices. In $\F^4$, with vectors encoded as binary integers, the three sets $\{0,14,6\}$, $\{0,5,7\}$ and $\{0,12,3\}$ have maximum transversal rank three and fill all sixteen vectors by direct enumeration. Their defect is one but radius zero, and their period group is the whole ambient space, whereas the intersection of maximum-transversal spans has dimension at most three. The results therefore cannot be applied to general binary sumsets solely because they have small rank defect.
+
+\section{Binary pairs of alternating rank at most two}\label{sec:pairs}
+Here $V$ denotes a finite-dimensional vector space over $\F$. We take $m$ gates $S_i=\{0,a_i,b_i\}$, permitting zero and repeated endpoints. We work in the intrinsic space
+$V=\operatorname{span}\{a_i,b_i:1\le i\le m\}$ of dimension $r$. In a larger ambient space the classification below describes only points of $V$. Fix coordinates for the metric statements. A change of basis may change Hamming distances.
+
+On the dual $V^*$ define
+\[
+ Q(\ell)=\sum_i\ell(a_i)\ell(b_i),\qquad
+ \Omega\ell=\sum_i\bigl(\ell(b_i)a_i+\ell(a_i)b_i\bigr).
+\]
+The map $\Omega:V^*\to V$ has matrix $\sum_i(a_i b_i^{\mathsf T}+b_i a_i^{\mathsf T})$ in dual and primal coordinates. Its rank is intrinsic. Indeed under an injection with matrix $A$ the new matrix is $A\Omega A^{\mathsf T}$, and a left inverse recovers the original matrix by congruence. Expansion gives
+\begin{equation}\label{eq:polar}
+ Q(\ell+k)+Q(\ell)+Q(k)=\ell(\Omega k)=k(\Omega\ell),
+ \qquad \ell(\Omega\ell)=0.
+\end{equation}
+
+\begin{theorem}[Binary-pair classification]\label{thm:pairs}
+Suppose $\rank\Omega\le2$. Let $T$ be the largest maximizer of $|J|-\dim U_J$, where $U_J$ is the span of the endpoints in $J$. Set $W=U_T$. If $\rho=r$, then $R=V$. Otherwise $\rho=r-1$, $\rank\Omega=2$, and
+\[
+ V\setminus R=h+W,\qquad P(R)=W=\bigcap_F W_F .
+\]
+In the latter case choose $\alpha,\beta\in V^*$ with $\alpha(\Omega\beta)=1$ and put $u=\Omega\alpha$, $v=\Omega\beta$. A representative $h$ is uniquely defined by
+\begin{equation}\label{eq:hole}
+ \ell(h)=Q(\ell)+\ell(u)\ell(v)+\ell(u)+\ell(v)
+ \quad(\ell\in V^*).
+\end{equation}
+In particular $\Omega=0$ implies full reachability.
+\end{theorem}
+
+\begin{proof}
+For $m=0$, the intrinsic space is zero and the empty sum fills it. Lemma~\ref{lem:complete} applies to the given binary pairs. We use a slightly larger family of transversals to match the formal proof. Call an independent partial transversal $S$ maximal if both endpoints of every unused gate lie in its span $W_S$. This is precisely maximality under insertion without exchanges. Every maximum transversal is maximal. Because each $W_S$ consists of reachable vectors, the union over maximal transversals still equals $R$. If $\rho=r$, some maximum span fills $V$. Assume henceforth $\rho<r$, so every such span is proper.
+
+\emph{Normals.} Let $\ell$ be any nonzero functional vanishing on $W_S$. Each used gate has a selected endpoint $c_i$ and companion $d_i$; unused endpoints are annihilated. Consequently
+\[
+ Q(\ell)=0,\qquad \Omega\ell=\sum_{i\ {\rm used}}\ell(d_i)c_i\ne0.
+\]
+Indeed a vanishing sum would force all companion evaluations to vanish by independence. Then $\ell$ would kill every endpoint, contradicting the definition of $V$.
+
+\emph{Factorization.} Take one such normal $\beta$ and choose $\alpha$ with $\alpha(\Omega\beta)=1$. By \eqref{eq:polar}, $\alpha(u)=\beta(v)=0$ and $\alpha(v)=\beta(u)=1$. Thus $u,v$ are independent and span the image by the rank bound. Applying $\beta$ and $\alpha$ to the expansion of $\Omega\ell$ in that basis gives
+\[
+ \Omega\ell=\ell(v)u+\ell(u)v .
+\]
+The polar form of $\ell(u)\ell(v)$ therefore equals the polar form of $Q$. Their sum is additive and vanishes at zero. Over $\F$ it is linear, as is the right side of \eqref{eq:hole}. Finite-dimensional biduality gives the unique vector $h$ for those choices.
+
+\emph{Simultaneous exclusion.} For each nonzero normal considered above, the pair $(\ell(u),\ell(v))$ is nonzero. On the three nonzero binary pairs the function $st+s+t$ equals one. Thus $\ell(h)=1$ for every nonzero normal of every maximal span. Two distinct nonzero normals of the same span would have a nonzero sum evaluating to zero on $h$. Hence every maximal span is a hyperplane, and all maximal transversals have size $r-1$. In particular they are precisely the maximum transversals.
+
+A vector $x$ is missing exactly if it is outside each of these hyperplanes, equivalently if $x+h$ lies in every $W_F$. The intersection equals $U_T$ by the projected rank argument in Section~10. More explicitly, projecting along a nonzero $w$ increases the surplus of exactly those families with $w\in U_J$. The maximum surplus increases iff $w\in U_T$, since the maximizers are closed under unions. By Rado's formula this is equivalent to a drop in maximum transversal rank, hence to $w$ belonging to all maximum spans. This reasoning uses no incidence assumption. Finally the translations preserving a coset are exactly its direction space, and complementation preserves the stabilizer. This proves the classification.
+\end{proof}
+
+\subsection{Construction and recovery of choices}
+Compute a maximum transversal by the augmentation procedure of Section~3. If $\rho=r$, solve in its basis. Otherwise form $\Omega$ and choose a nonzero matrix entry to obtain $\alpha,\beta$ from the coordinate dual basis. Evaluate \eqref{eq:hole} on that basis. Recover $T$ by the single-gate duplication tests of Section~10 and compute a basis of $W$ by elimination. For a target $x$, membership of $x+h$ in $W$ certifies impossibility. Otherwise set $z=x+h$ and project along $\langle z\rangle$. As $z\notin W$, a maximum projected transversal lifts to a maximum transversal whose span excludes $z$. Its unique nonzero normal takes value one on $z$ and on $h$, and hence zero on $x$. Solve for $x$ in this lifted basis and take zero for each omitted coefficient or gate. This recovers a representation of the original target.
+
+Preprocessing takes one original and at most $m$ enlarged transversal computations, and recovery at most one additional projected computation per target. Each computation uses at most $r$ augmentations and a final search, with at most $2(m+1)$ nonzero occurrences scanned per search. Elimination, matrix formation and all vector operations have polynomial bit cost in the explicit input dimensions. No gate-subset enumeration is needed.
+
+\subsection{Repair geometry}
+In the proper case let $L\le V$. Then $R+L=V$ exactly when $L\not\subseteq W$. Indeed a shift in $W$ preserves the missing coset, whereas any shift outside $W$ takes every missing point into $R$. Since $0\in R$, the space $W$ is proper. In a fixed basis the universal coordinate sets therefore contain at least one $j$ with $e_j\notin W$. The minimal such sets are the singleton bases of a rank-one matroid with loops precisely where $e_j\in W$. All missing points have Hamming distance one. Each successful repair of a missing point contains a nonloop, and that nonloop alone suffices. Thus for any inclusion-monotone real cost the worst optimal value is
+\[
+ \min_{j:e_j\notin W} c(\{j\}),
+\]
+attained by every missing point. In the full case the radius and repair rank are zero and the optimal cost everywhere is $c(\varnothing)$.
+
+For example, take the pairs $(e_1,e_2),(e_1,e_3),(e_1,e_4)$ in dimension four. Here $u=e_1$ and $v=e_2+e_3+e_4$ give the factorization, $Q(\ell)=\ell(u)\ell(v)$, and $h=u+v$. To see the exclusion directly, selecting the last three coordinates uses every gate and leaves no opportunity to select $e_1$. Every other vector is attainable. Adding a fifth coordinate with a single extra gate $\{0,e_5\}$ leaves the alternating rank unchanged and makes the omitted set $\{h,h+e_5\}$. The fifth coordinate is a loop of the repair matroid.
+
+\subsection{Relation to affine feasibility}
+Writing a choice as $s_i a_i+t_i b_i$ constrains $(s_i,t_i)$ to avoid $(1,1)$. For a fixed target, solving the linear equation on all coefficients leaves an affine subspace subject to the clauses $(s_i=0)\lor(t_i=0)$. This places the decision problem within the settings of \cite{ag,cw}. The rank condition here is on the aggregate alternating map of the endpoint data. The conclusion describes all infeasible right-hand sides at once. The unrestricted affine-clause problem and its general running-time bounds are outside our claims.
+\section{Verification and reproducibility}
+The accompanying electronic supplement, \texttt{BinarySumsets-Supplement.zip}, contains the Lean sources, declaration-level audit reports, Python checks and a checksum manifest. The proofs in the article are self-contained apart from the cited background results. The supplement can be used offline once the pinned dependencies are installed. From its top-level directory, run \texttt{python3 replay.py --python} for the finite checks and \texttt{python3 replay.py} for the Lean audit. The included \texttt{README.md} gives setup instructions. The file \texttt{LeanCoverage.md} maps the article to the formal results, and the \texttt{evidence/} directory contains the recorded outputs.
+
+ The toolchain is Lean 4.19.0 with mathlib revision \texttt{c44e0c8e}. The formalization treats coordinates and gates as finite types. A graphic target is a function on nonroot coordinates. A binary-pair selection is a subset of gate--endpoint occurrences with injective projection to gates. Summing this subset is equivalent to selecting zero or one endpoint from each gate.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.37\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Statement & Lean declarations (namespace prefixes omitted)\\
+\midrule
+Completion and incidence & \texttt{completion\_and\_tight}, \texttt{span\_iff\_graph\_parity}\\
+Graphic Hamming geometry & \texttt{metric\_radius}, \texttt{metric\_coset}, \texttt{period\_iff\_max\_spans}\\
+Repairs and costs & \texttt{repair\_basis\_iff}, \texttt{same\_repairs}, \texttt{common\_residual}, \texttt{common\_cost}\\
+Projected rank criterion & \texttt{period\_iff\_projected\_rank}\\
+Pair spans and forms & \texttt{cover}, \texttt{normal}, \texttt{factor}, \texttt{canonical}\\
+Missing coset & \texttt{proper\_formula}, \texttt{classification}, \texttt{zero\_full}, \texttt{period}\\
+Subspace and coordinate repairs & \texttt{repair}, \texttt{coordinate\_test}, \texttt{coordinate\_cost}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the pair proof, \texttt{common} is the intersection of the spans of all insertion-maximal selections. The formal classification gives the missing coset with this direction space. The stated rank condition is the dimension bound on the range of the linear map $\Omega$. The argument identifying that space with $U_T$, the closed graphic target formula, and the proofs of the algorithms and their complexity are conventional mathematics. The formal cost and residual statements provide attaining witnesses and matching bounds. The Lean audit checks the dependencies of the named declarations, allowing only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The finite star examples are checked separately by kernel reduction.
+
+The graphic tests enumerate all targets in 320 sampled instances, including 111 without a full transversal. They check the partition formula and 4,080 sets of free coordinates. A second test compares the projected construction with exhaustive search on 600 instances. Retaining certified periods reduces the number of projected queries from 2,842 to 2,432 on these inputs. For binary pairs, 8,857 of 16,000 generated instances met the span and rank conditions; 527 of these had a nonempty missing coset. An independent enumeration checked all 85,774 eligible endpoint-pair multisets in dimensions zero through three with at most four gates, allowing repeated and zero endpoints. These tests exercise finite examples, while Theorem~\ref{thm:pairs} is universal.
+
+\section*{Disclosure}
+Generative AI assisted with the mathematical exploration, proofs, implementation, verification and preparation of the manuscript. The supplementary material separates Lean-checked statements, conventional proofs and finite computations.
+\begin{thebibliography}{99}
+\bibitem{rado} R. Rado. A theorem on independence relations. Quarterly Journal of Mathematics, 13:83--89, 1942. doi:10.1093/qmath/os-13.1.83.
+\bibitem{fkk} A. Frank, T. Kir\'aly, and M. Kriesell. On decomposing a hypergraph into $k$ connected sub-hypergraphs. Discrete Applied Mathematics, 131:373--383, 2003. \url{https://egres.elte.hu/www/tr-01-02.html}.
+\bibitem{ks} T. Kir\'aly and J. Szab\'o. A note on parity constrained orientations. Combinatorica, 29(5):619--628, 2009. Technical report TR-2003-11: \url{https://real.mtak.hu/19436/}.
+\bibitem{bouchet} A. Bouchet. Greedy algorithm and symmetric matroids. Mathematical Programming, 38:147--159, 1987.
+\bibitem{kkr} A. Kazda, V. Kolmogorov, and M. Rol\'inek. Even delta-matroids and the complexity of planar Boolean CSPs. arXiv:1602.03124; SODA 2017.
+\bibitem{radius} T. Britz and C. G. Rutherford. Covering radii are not matroid invariants. Discrete Mathematics, 296:117--120, 2005. doi:10.1016/j.disc.2005.03.002. \url{https://www.sciencedirect.com/science/article/pii/S0012365X05001007}.
+\bibitem{ag} V. Arvind and V. Guruswami. CNF satisfiability in a subspace and related problems. IPEC 2021, LIPIcs 214, article 5. \url{https://doi.org/10.4230/LIPIcs.IPEC.2021.5}.
+\bibitem{cw} OpenAI Codex and Y. Wang. Solving affine-clause satisfiability by maximum rank deficiency. Preprint, November 2026. \url{https://airaxiv.com/papers/pdf/2611.0031/}.
+\end{thebibliography}
+\end{document}

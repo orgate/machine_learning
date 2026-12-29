@@ -1,0 +1,22 @@
+<run-directory>/source/CoordinateRank.lean:31:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.inl_mem_colors':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/CoordinateRank.lean:34:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.inr_mem_colors':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/CoordinateRank.lean:38:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.coords_occVec_eq':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.StarModel.coords_good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.coordRho_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.universal_iff_coord_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.repairRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.repair_basis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.unconditional_residual' depends on axioms: [propext, Classical.choice, Quot.sound]

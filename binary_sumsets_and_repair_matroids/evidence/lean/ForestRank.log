@@ -1,0 +1,9 @@
+<run-directory>/source/ForestRank.lean:20:0: warning: automatically included section variable(s) unused in theorem 'Paper04.blockMap_surjective':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.blockMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.block_kernel_codimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.graph_span_eq_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.graph_rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]

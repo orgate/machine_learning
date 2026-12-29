@@ -1,0 +1,6 @@
+'Portfolio.universalRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Portfolio.universalRepair_iff.{u_1} {V : Type u_1} [AddCommGroup V] (W : AddSubgroup V) (h c : V) :
+  (∀ (x : V), x - h ∉ W ∨ x + c - h ∉ W) ↔ c ∉ W
+'Portfolio.subgroupRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Portfolio.subgroupRepair_iff.{u_1} {V : Type u_1} [AddCommGroup V] (W U : AddSubgroup V) (h : V) :
+  (∀ (x : V), ∃ c ∈ U, x + c - h ∉ W) ↔ ¬U ≤ W

@@ -1,0 +1,24 @@
+'Paper04.StarModel.same_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.same_repairs.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (x : V → Paper04.F)
+  (hx : ∀ (E : Finset V), M.reachable (GraphicRepair.flip x E) → (Paper04.rootless (↑S).edges).card ≤ E.card)
+  (J : Finset V) : M.reachable (GraphicRepair.flip x J) ↔ M.reachable (GraphicRepair.flip (M.deepestTarget S) J)
+'Paper04.StarModel.common_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.common_cost.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (x : V → Paper04.F)
+  (hx : ∀ (E : Finset V), M.reachable (GraphicRepair.flip x E) → (Paper04.rootless (↑S).edges).card ≤ E.card)
+  (c : Finset V → ℝ) (hc : ∀ (A B : Finset V), A ⊆ B → c A ≤ c B) :
+  ∃ B,
+    M.repairRank.basis B ∧
+      M.reachable (GraphicRepair.flip x B) ∧
+        (∀ (J : Finset V), M.reachable (GraphicRepair.flip x J) → c B ≤ c J) ∧
+          ∀ (y : V → Paper04.F), ∃ E, M.reachable (GraphicRepair.flip y E) ∧ c E ≤ c B
+'Paper04.StarModel.common_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.common_residual.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (x : V → Paper04.F)
+  (hx : ∀ (E : Finset V), M.reachable (GraphicRepair.flip x E) → (Paper04.rootless (↑S).edges).card ≤ E.card)
+  (J : Finset V) :
+  (∀ (E : Finset V),
+      M.reachable (GraphicRepair.flip x E) → M.repairRank.rank Finset.univ - M.repairRank.rank J ≤ (E \ J).card) ∧
+    ∀ (y : V → Paper04.F),
+      ∃ E, M.reachable (GraphicRepair.flip y E) ∧ (E \ J).card ≤ M.repairRank.rank Finset.univ - M.repairRank.rank J

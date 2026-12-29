@@ -1,0 +1,99 @@
+'BinaryPairs.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.cover.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (x : V) :
+  BinaryPairs.Reach p x ↔ ∃ S, BinaryPairs.Cert p S ∧ x ∈ Paper04.OccurrenceRank.space p S
+'BinaryPairs.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.polar.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [AddCommGroup V] [Module BinaryPairs.F V]
+  [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (l m : BinaryPairs.D V) :
+  BinaryPairs.Q p (l + m) = BinaryPairs.Q p l + BinaryPairs.Q p m + l ((BinaryPairs.om p) m)
+'BinaryPairs.symm_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.symm_form.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [AddCommGroup V] [Module BinaryPairs.F V]
+  [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (l m : BinaryPairs.D V) :
+  l ((BinaryPairs.om p) m) = m ((BinaryPairs.om p) l)
+'BinaryPairs.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.alt.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [AddCommGroup V] [Module BinaryPairs.F V]
+  [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (l : BinaryPairs.D V) : l ((BinaryPairs.om p) l) = 0
+'BinaryPairs.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.factor.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [AddCommGroup V] [Module BinaryPairs.F V]
+  [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V)
+  (hr : Module.finrank BinaryPairs.F ↥(LinearMap.range (BinaryPairs.om p)) ≤ 2) (a b : BinaryPairs.D V)
+  (hab : a ((BinaryPairs.om p) b) = 1) (l : BinaryPairs.D V) :
+  (BinaryPairs.om p) l =
+    l ((BinaryPairs.om p) b) • (BinaryPairs.om p) a + l ((BinaryPairs.om p) a) • (BinaryPairs.om p) b
+'BinaryPairs.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.canonical.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [AddCommGroup V] [Module BinaryPairs.F V]
+  [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V)
+  (hr : Module.finrank BinaryPairs.F ↥(LinearMap.range (BinaryPairs.om p)) ≤ 2) (a b : BinaryPairs.D V)
+  (hab : a ((BinaryPairs.om p) b) = 1) :
+  ∃ h,
+    ∀ (l : BinaryPairs.D V),
+      l h =
+        BinaryPairs.Q p l + l ((BinaryPairs.om p) a) * l ((BinaryPairs.om p) b) + l ((BinaryPairs.om p) a) +
+          l ((BinaryPairs.om p) b)
+'BinaryPairs.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.separate.{u_2} {V : Type u_2} [AddCommGroup V] [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V]
+  (W : Submodule BinaryPairs.F V) {x : V} (h : x ∉ W) : ∃ l ∈ W.dualAnnihilator, l x = 1
+'BinaryPairs.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.normal.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V)
+  (total : Paper04.OccurrenceRank.space p Finset.univ = ⊤) {S : Finset (I × Bool)} (hs : BinaryPairs.Cert p S)
+  (l : BinaryPairs.D V) (hl : l ∈ (Paper04.OccurrenceRank.space p S).dualAnnihilator) (hne : l ≠ 0) :
+  BinaryPairs.Q p l = 0 ∧ (BinaryPairs.om p) l ≠ 0
+'BinaryPairs.hole_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.hole_test.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (h : V)
+  (odd :
+    ∀ (S : Finset (I × Bool)),
+      BinaryPairs.Cert p S → ∀ l ∈ (Paper04.OccurrenceRank.space p S).dualAnnihilator, l ≠ 0 → l h = 1)
+  (proper : ∀ (S : Finset (I × Bool)), BinaryPairs.Cert p S → Paper04.OccurrenceRank.space p S ≠ ⊤) (x : V) :
+  ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p
+'BinaryPairs.proper_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.proper_formula.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V)
+  (total : Paper04.OccurrenceRank.space p Finset.univ = ⊤)
+  (hr : Module.finrank BinaryPairs.F ↥(LinearMap.range (BinaryPairs.om p)) ≤ 2)
+  (proper : ∀ (S : Finset (I × Bool)), BinaryPairs.Cert p S → Paper04.OccurrenceRank.space p S ≠ ⊤) :
+  ∃ a b h,
+    a ((BinaryPairs.om p) b) = 1 ∧
+      (∀ (l : BinaryPairs.D V),
+          l h =
+            BinaryPairs.Q p l + l ((BinaryPairs.om p) a) * l ((BinaryPairs.om p) b) + l ((BinaryPairs.om p) a) +
+              l ((BinaryPairs.om p) b)) ∧
+        ∀ (x : V), ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p
+'BinaryPairs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.classification.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V)
+  (total : Paper04.OccurrenceRank.space p Finset.univ = ⊤)
+  (hr : Module.finrank BinaryPairs.F ↥(LinearMap.range (BinaryPairs.om p)) ≤ 2) :
+  (∀ (x : V), BinaryPairs.Reach p x) ∨ ∃ h, ∀ (x : V), ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p
+'BinaryPairs.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.repair.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (h : V)
+  (hh : ∀ (x : V), ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p) (U : Submodule BinaryPairs.F V) :
+  (∀ (x : V), ∃ c ∈ U, BinaryPairs.Reach p (x + c)) ↔ ¬U ≤ BinaryPairs.common p
+'BinaryPairs.zero_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.zero_full.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V)
+  (total : Paper04.OccurrenceRank.space p Finset.univ = ⊤) (hom : BinaryPairs.om p = 0) (x : V) : BinaryPairs.Reach p x
+'BinaryPairs.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.period.{u_1, u_2} {I : Type u_1} {V : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup V]
+  [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] (p : I × Bool → V) (h : V)
+  (hh : ∀ (x : V), ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p) (z : V) :
+  (∀ (x : V), BinaryPairs.Reach p (x + z) ↔ BinaryPairs.Reach p x) ↔ z ∈ BinaryPairs.common p
+'BinaryPairs.coordinate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.coordinate_test.{u_1, u_2, u_3} {I : Type u_1} {V : Type u_2} {J : Type u_3} [Fintype I] [DecidableEq I]
+  [AddCommGroup V] [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] [Fintype J] [DecidableEq J]
+  (p : I × Bool → V) (h : V) (hh : ∀ (x : V), ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p) (e : J → V)
+  (A : Finset J) : (∀ (x : V), ∃ B ⊆ A, BinaryPairs.Reach p (x + ∑ j ∈ B, e j)) ↔ ∃ j ∈ A, e j ∉ BinaryPairs.common p
+'BinaryPairs.coordinate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPairs.coordinate_cost.{u_1, u_2, u_3} {I : Type u_1} {V : Type u_2} {J : Type u_3} [Fintype I] [DecidableEq I]
+  [AddCommGroup V] [Module BinaryPairs.F V] [FiniteDimensional BinaryPairs.F V] [Fintype J] [DecidableEq J]
+  (p : I × Bool → V) (h : V) (hh : ∀ (x : V), ¬BinaryPairs.Reach p x ↔ x - h ∈ BinaryPairs.common p) (e : J → V)
+  (gen : Submodule.span BinaryPairs.F (Set.range e) = ⊤) (c : Finset J → ℝ)
+  (mono : ∀ (A B : Finset J), A ⊆ B → c A ≤ c B) :
+  ∃ j,
+    e j ∉ BinaryPairs.common p ∧
+      (∀ (x : V),
+          ¬BinaryPairs.Reach p x →
+            BinaryPairs.Reach p (x + e j) ∧ ∀ (A : Finset J), BinaryPairs.Reach p (x + ∑ i ∈ A, e i) → c {j} ≤ c A) ∧
+        ∀ (x : V), ∃ A, BinaryPairs.Reach p (x + ∑ i ∈ A, e i) ∧ c A ≤ c {j}

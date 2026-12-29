@@ -1,0 +1,2 @@
+PASS: 280 arbitrary binary families; 1410 orbit states; 5412 rank-preserving exchanges; 61876 submodular comparisons; 146 deficient transversals; 1497 projected-rank comparisons.
+PASS: 120 star families; 864 free-coordinate subsets and 160 contracted Rado bases; radius, universal and residual-rank checks.

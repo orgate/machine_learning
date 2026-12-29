@@ -1,0 +1,11 @@
+Logs <run-directory>
+OK fingerprints
+OK construct_deepest
+OK deepest_holes
+OK graphic_incidence
+OK orbit_completion
+OK partition_certificates
+OK linear_queries
+OK regression
+OK exhaustive
+PASS Python only

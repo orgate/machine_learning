@@ -1,0 +1,54 @@
+<run-directory>/source/TransversalCompletion.lean:16:0: warning: automatically included section variable(s) unused in theorem 'Paper04.TransversalCompletion.part_subset':
+  [Fintype E]
+  [DecidableEq E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:18:0: warning: automatically included section variable(s) unused in theorem 'Paper04.TransversalCompletion.free_of_not_mem_image':
+  [Fintype E]
+  [DecidableEq E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:22:8: warning: automatically included section variable(s) unused in theorem '_private.TransversalCompletion.0.Paper04.TransversalCompletion.free_not_mem':
+  [Fintype E]
+  [DecidableEq E]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:25:8: warning: automatically included section variable(s) unused in theorem '_private.TransversalCompletion.0.Paper04.TransversalCompletion.good_insert':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:43:8: warning: automatically included section variable(s) unused in theorem '_private.TransversalCompletion.0.Paper04.TransversalCompletion.good_erase':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:57:0: warning: automatically included section variable(s) unused in theorem 'Paper04.TransversalCompletion.orbit_invariants':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:68:0: warning: automatically included section variable(s) unused in theorem 'Paper04.TransversalCompletion.mem_active':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/TransversalCompletion.lean:72:8: warning: automatically included section variable(s) unused in theorem '_private.TransversalCompletion.0.Paper04.TransversalCompletion.dropped_free':
+  [Fintype E]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.TransversalCompletion.completion_and_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.TransversalCompletion.tight_of_localMax' depends on axioms: [propext, Classical.choice, Quot.sound]

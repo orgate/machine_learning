@@ -1,0 +1,23 @@
+'Paper04.StarModel.flip_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.flip_dist.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (x : V → Paper04.F) (J : Finset V) :
+  Paper04.StarModel.ham x (GraphicRepair.flip x J) = J.card
+'Paper04.StarModel.flip_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.flip_diff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (x y : V → Paper04.F) :
+  GraphicRepair.flip x {i | x i ≠ y i} = y
+'Paper04.StarModel.distance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.distance_le.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (x y : V → Paper04.F) (hy : M.reachable y) :
+  M.distance x ≤ Paper04.StarModel.ham x y
+'Paper04.StarModel.lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.lower_iff.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (x : V → Paper04.F) (d : ℕ) :
+  d ≤ M.distance x ↔ ∀ (J : Finset V), M.reachable (GraphicRepair.flip x J) → d ≤ J.card
+'Paper04.StarModel.metric_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.metric_radius.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) :
+  IsGreatest (Set.range M.distance) (Fintype.card V - (↑S).used.card)
+'Paper04.StarModel.metric_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.metric_coset.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (x : V → Paper04.F) :
+  M.distance x = Fintype.card V - (↑S).used.card ↔
+    ∀ (y : V → Paper04.F), (M.reachable fun i => y i + (x i + M.deepestTarget S i)) ↔ M.reachable y

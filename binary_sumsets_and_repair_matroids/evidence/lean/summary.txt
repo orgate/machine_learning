@@ -1,0 +1,45 @@
+Logs <run-directory>
+OK fingerprints
+OK Lean
+OK Formalization
+OK GraphicIncidence
+OK ParityCover
+OK RepairRank
+OK StarKernel
+OK CosetRepair
+OK ProjectedRank
+OK RankClosure
+OK TransversalModel
+OK ForestRank
+OK TransversalCompletion
+OK PartitionCertificate
+OK OccurrenceRank
+OK RadoRank
+OK StarCompletion
+OK PairSpan
+OK Paper04Main
+OK CoordinateAugment
+OK PairForm
+OK StarTight
+OK PairNormal
+OK CoordinateRank
+OK ProjectedOracle
+OK GraphicBridge
+OK PairClassification
+OK GraphicMetric
+OK PairCost
+OK AuditBaseline
+AuditBaseline 2 axiom reports verified
+OK AuditStructural
+AuditStructural 86 axiom reports verified
+OK AuditCoset
+AuditCoset 2 axiom reports verified
+OK AuditStar
+AuditStar 5 axiom reports verified
+OK AuditBridge
+AuditBridge 3 axiom reports verified
+OK AuditMetric
+AuditMetric 6 axiom reports verified
+OK AuditPairs
+AuditPairs 16 axiom reports verified
+PASS Flagship I: 27 modules, 120 axiom reports across separate imports, including universal rank-two classification.

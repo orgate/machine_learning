@@ -1,0 +1,25 @@
+<run-directory>/source/RankClosure.lean:14:0: warning: automatically included section variable(s) unused in theorem 'Paper04.RankModel.closes_of_mem':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RankClosure.lean:18:0: warning: automatically included section variable(s) unused in theorem 'Paper04.RankModel.closes_mono':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RankClosure.lean:25:6: warning: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+<run-directory>/source/RankClosure.lean:40:0: warning: automatically included section variable(s) unused in theorem 'Paper04.RankModel.dominates_of_rank':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RankClosure.lean:72:0: warning: automatically included section variable(s) unused in theorem 'Paper04.RankModel.diminishing_union':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.RankModel.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.RankModel.closes_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.RankModel.dominates_trans' depends on axioms: [propext, Quot.sound]

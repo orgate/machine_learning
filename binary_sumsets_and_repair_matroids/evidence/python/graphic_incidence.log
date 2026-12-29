@@ -1,0 +1,2 @@
+PASS: all 1099 labeled simple graphs on 1–5 vertices (root fixed), 16933 graph/target comparisons, 14149 explicit edge-sum reconstructions, 327 disconnected graphs.
+PASS: component parity equivalence, path telescoping, rank by rootless-component count.

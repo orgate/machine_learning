@@ -1,0 +1,426 @@
+'GraphicRepair.parity_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.parity_mismatch.{u_1} {V : Type u_1} (s : Finset V) (x y : V → GraphicRepair.F)
+  (h : GraphicRepair.parity s x ≠ GraphicRepair.parity s y) : ∃ v ∈ s, x v ≠ y v
+'GraphicRepair.repair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.repair_lower_bound.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype I] [DecidableEq V] (s : I → Finset V)
+  (R : Finset V) (x y : V → GraphicRepair.F) (disj : ∀ (i j : I), i ≠ j → Disjoint (s i) (s j))
+  (h : ∀ (i : I), GraphicRepair.parity (s i) x ≠ GraphicRepair.parity (s i) y) (cover : ∀ (v : V), x v ≠ y v → v ∈ R) :
+  Fintype.card I ≤ R.card
+'GraphicRepair.parity_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.parity_selected.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype I] [DecidableEq I]
+  (b : I → Finset V) (f : I → V) (hd : ∀ (i j : I), i ≠ j → Disjoint (b i) (b j)) (hf : ∀ (i : I), f i ∈ b i)
+  (K : Finset I) (i : I) : GraphicRepair.parity (b i) (GraphicRepair.bit (Finset.image f K)) = if i ∈ K then 1 else 0
+'GraphicRepair.onePer_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.onePer_universal.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V] [Fintype I]
+  [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j)) (J : Finset V)
+  (hJ : GraphicRepair.onePer s J) : GraphicRepair.universal s J
+'GraphicRepair.minimum_repairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.minimum_repairs_iff.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  [Fintype I] [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h) (J : Finset V) :
+  GraphicRepair.covered s (GraphicRepair.flip h J) ∧ J.card = Fintype.card I ↔ GraphicRepair.onePer s J
+'GraphicRepair.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.universal_iff.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V] [Fintype I]
+  [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h) (J : Finset V) :
+  GraphicRepair.universal s J ↔ ∃ B ⊆ J, GraphicRepair.onePer s B
+'GraphicRepair.monotone_cost_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.monotone_cost_certificate.{u_1, u_2, u_3, u_4} {V : Type u_1} {I : Type u_2} {T : Type u_3}
+  [DecidableEq V] [Fintype I] [DecidableEq I] {W : Type u_4} [Preorder W] (s : T → I → Finset V)
+  (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j)) (h : V → GraphicRepair.F)
+  (hh : GraphicRepair.commonOdd s h) (c : Finset V → W) (hc : ∀ (A B : Finset V), A ⊆ B → c A ≤ c B) (B : Finset V)
+  (hB : GraphicRepair.onePer s B) (hmin : ∀ (J : Finset V), GraphicRepair.onePer s J → c B ≤ c J) :
+  GraphicRepair.covered s (GraphicRepair.flip h B) ∧
+    (∀ (J : Finset V), GraphicRepair.covered s (GraphicRepair.flip h J) → c B ≤ c J) ∧
+      ∀ (x : V → GraphicRepair.F), ∃ E, GraphicRepair.covered s (GraphicRepair.flip x E) ∧ c E ≤ c B
+'GraphicRepair.deep_iff_commonOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.deep_iff_commonOdd.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  [Fintype I] [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (hne : ∀ (t : T) (i : I), (s t i).Nonempty) (h : V → GraphicRepair.F) :
+  GraphicRepair.deep s h ↔ GraphicRepair.commonOdd s h
+'GraphicRepair.radius_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.radius_certificate.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  [Fintype I] [DecidableEq I] [Nonempty T] (s : T → I → Finset V)
+  (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j)) (hne : ∀ (t : T) (i : I), (s t i).Nonempty)
+  (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h) :
+  GraphicRepair.deep s h ∧
+    ∀ (x : V → GraphicRepair.F), ∃ E, GraphicRepair.covered s (GraphicRepair.flip x E) ∧ E.card ≤ Fintype.card I
+'GraphicRepair.period_iff_commonZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.period_iff_commonZero.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  [Fintype I] [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (hne : ∀ (t : T) (i : I), (s t i).Nonempty) (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h)
+  (w : V → GraphicRepair.F) : GraphicRepair.period s w ↔ GraphicRepair.commonZero s w
+'GraphicRepair.deepest_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.deepest_coset.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V] [Fintype I]
+  [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (hne : ∀ (t : T) (i : I), (s t i).Nonempty) (h x : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h) :
+  GraphicRepair.deep s x ↔ GraphicRepair.period s fun v => x v + h v
+'GraphicRepair.free_coordinates_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.free_coordinates_certificate.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  [Fintype I] [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h) (U B : Finset V) (hB : GraphicRepair.onePer s B)
+  (hmin : ∀ (J : Finset V), GraphicRepair.onePer s J → (B \ U).card ≤ (J \ U).card) :
+  GraphicRepair.covered s (GraphicRepair.flip h B) ∧
+    (∀ (J : Finset V), GraphicRepair.covered s (GraphicRepair.flip h J) → (B \ U).card ≤ (J \ U).card) ∧
+      ∀ (x : V → GraphicRepair.F), ∃ E, GraphicRepair.covered s (GraphicRepair.flip x E) ∧ (E \ U).card ≤ (B \ U).card
+'GraphicIncidence.connected_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.connected_link.{u_1} {V : Type u_1} [DecidableEq V] {E : Option V → Option V → Prop} {a b : Option V}
+  (h : GraphicIncidence.Connected E a b) : GraphicIncidence.EdgeSum E (GraphicIncidence.link a b)
+'GraphicIncidence.edgeSum_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.edgeSum_even.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {E : Option V → Option V → Prop}
+  (anchor : V → Option V)
+  (closed : ∀ (a b : Option V), E a b → GraphicIncidence.label anchor a = GraphicIncidence.label anchor b)
+  {x : V → GraphicIncidence.F} (hx : GraphicIncidence.EdgeSum E x) (a : V) : GraphicIncidence.blockParity anchor a x = 0
+'GraphicIncidence.link_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.link_decomposition.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (anchor : V → Option V)
+  (x : V → GraphicIncidence.F) (hx : ∀ (a : V), GraphicIncidence.blockParity anchor a x = 0) :
+  (∑ v, fun w => x v * GraphicIncidence.link (some v) (anchor v) w) = x
+'GraphicIncidence.even_edgeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.even_edgeSum.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {E : Option V → Option V → Prop}
+  (anchor : V → Option V) (reach : ∀ (v : V), GraphicIncidence.Connected E (some v) (anchor v))
+  (x : V → GraphicIncidence.F) (hx : ∀ (a : V), GraphicIncidence.blockParity anchor a x = 0) :
+  GraphicIncidence.EdgeSum E x
+'GraphicIncidence.edgeSum_iff_blockParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.edgeSum_iff_blockParity.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  {E : Option V → Option V → Prop} (anchor : V → Option V)
+  (closed : ∀ (a b : Option V), E a b → GraphicIncidence.label anchor a = GraphicIncidence.label anchor b)
+  (reach : ∀ (v : V), GraphicIncidence.Connected E (some v) (anchor v)) (x : V → GraphicIncidence.F) :
+  GraphicIncidence.EdgeSum E x ↔ ∀ (a : V), GraphicIncidence.blockParity anchor a x = 0
+'GraphicIncidence.edgeSum_iff_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.edgeSum_iff_span.{u_1} {V : Type u_1} [DecidableEq V] (E : Option V → Option V → Prop)
+  (x : V → GraphicIncidence.F) :
+  GraphicIncidence.EdgeSum E x ↔ x ∈ Submodule.span GraphicIncidence.F (GraphicIncidence.edgeVectors E)
+'GraphicIncidence.representative_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.representative_eq_iff.{u_1} {V : Type u_1} [DecidableEq V] {E : Option V → Option V → Prop}
+  (a b : Option V) :
+  GraphicIncidence.representative E a = GraphicIncidence.representative E b ↔ GraphicIncidence.Connected E a b
+'GraphicIncidence.span_iff_graph_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.span_iff_graph_parity.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (E : Option V → Option V → Prop)
+  (x : V → GraphicIncidence.F) :
+  x ∈ Submodule.span GraphicIncidence.F (GraphicIncidence.edgeVectors E) ↔
+    ∀ (a : V), GraphicIncidence.blockParity (GraphicIncidence.graphAnchor E) a x = 0
+'GraphicIncidence.fiber_iff_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicIncidence.fiber_iff_component.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (E : Option V → Option V → Prop)
+  (a v : V) :
+  v ∈ GraphicIncidence.fiber (GraphicIncidence.graphAnchor E) a ↔
+    GraphicIncidence.Connected E (some v) (some a) ∧ GraphicIncidence.representative E (some a) = some a
+'Paper04.RankModel.extend_aux' depends on axioms: [propext, Quot.sound]
+Paper04.RankModel.extend_aux.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (R : Paper04.RankModel V) (A S : Finset V)
+  (hi : R.indep A) : ∃ B, A ⊆ B ∧ B ⊆ A ∪ S ∧ R.indep B ∧ R.rank B = R.rank (A ∪ S)
+'Paper04.RankModel.indep_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RankModel.indep_subset.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (R : Paper04.RankModel V)
+  {A B : Finset V} (hAB : A ⊆ B) (hB : R.indep B) : R.indep A
+'Paper04.RankModel.residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RankModel.residual_rank.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (R : Paper04.RankModel V)
+  (J : Finset V) :
+  ∃ B,
+    R.basis B ∧
+      (B \ J).card = R.rank Finset.univ - R.rank J ∧
+        ∀ (C : Finset V), R.basis C → R.rank Finset.univ - R.rank J ≤ (C \ J).card
+'Paper04.RankModel.basis_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RankModel.basis_exchange.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (R : Paper04.RankModel V)
+  (A B : Finset V) (hA : R.basis A) (hB : R.basis B) (e : V) (he : e ∈ A) (heB : e ∉ B) :
+  ∃ f ∈ B, f ∉ A ∧ R.basis (insert f (A.erase e))
+'Paper04.RankModel.contract' depends on axioms: [propext, Quot.sound]
+Paper04.RankModel.contract.{u_1} {V : Type u_1} [DecidableEq V] (R : Paper04.RankModel V) (G : Finset V) :
+  Paper04.RankModel V
+'Paper04.projected_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.projected_dimension.{u_1} {X : Type u_1} [AddCommGroup X] [Module Paper04.F₂ X] [FiniteDimensional Paper04.F₂ X]
+  (S : Submodule Paper04.F₂ X) (w : X) (hw : w ≠ 0) :
+  (Module.finrank Paper04.F₂ ↥(LinearMap.range (Paper04.quotientRestriction S w)) + if w ∈ S then 1 else 0) =
+    Module.finrank Paper04.F₂ ↥S
+'Paper04.projected_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.projected_rank_test.{u_1, u_2} {X : Type u_1} [AddCommGroup X] [Module Paper04.F₂ X]
+  [FiniteDimensional Paper04.F₂ X] {T : Type u_2} [Nonempty T] (W : T → Submodule Paper04.F₂ X) (rho q : ℕ)
+  (hd : ∀ (t : T), Module.finrank Paper04.F₂ ↥(W t) = rho) (w : X) (hw : w ≠ 0)
+  (hupper : ∀ (t : T), Module.finrank Paper04.F₂ ↥(LinearMap.range (Paper04.quotientRestriction (W t) w)) ≤ q)
+  (hattain : ∃ t, Module.finrank Paper04.F₂ ↥(LinearMap.range (Paper04.quotientRestriction (W t) w)) = q) :
+  (∀ (t : T), w ∈ W t) ↔ q + 1 = rho
+'Paper04.affine_kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.affine_kernel_transfer.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  (all : T → V → ZMod 2) (rows : I → V → ZMod 2) (eval : (V → ZMod 2) → (V → ZMod 2) → ZMod 2)
+  (hadd : ∀ (n x y : V → ZMod 2), (eval n fun v => x v + y v) = eval n x + eval n y)
+  (hk : ∀ (x : V → ZMod 2), (∀ (t : T), eval (all t) x = 0) ↔ ∀ (i : I), eval (rows i) x = 0) (h : V → ZMod 2)
+  (ha : ∀ (t : T), eval (all t) h = 1) (hb : ∀ (i : I), eval (rows i) h = 1) (x : V → ZMod 2) :
+  (∀ (t : T), eval (all t) x = 1) ↔ ∀ (i : I), eval (rows i) x = 1
+'Paper04.query_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.query_budget (r : ℕ) : 2 * ∑ k ∈ Finset.range (r + 1), k = r * (r + 1)
+'Paper04.blockMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.blockMap_surjective.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V] [Fintype I]
+  [DecidableEq I] (b : I → Finset V) (hd : ∀ (i j : I), i ≠ j → Disjoint (b i) (b j)) (hn : ∀ (i : I), (b i).Nonempty) :
+  Function.Surjective ⇑(Paper04.blockMap b)
+'Paper04.block_kernel_codimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.block_kernel_codimension.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V] [Fintype I]
+  [DecidableEq I] (b : I → Finset V) (hd : ∀ (i j : I), i ≠ j → Disjoint (b i) (b j)) (hn : ∀ (i : I), (b i).Nonempty) :
+  Module.finrank Paper04.F ↥(LinearMap.ker (Paper04.blockMap b)) + Fintype.card I = Fintype.card V
+'Paper04.graph_span_eq_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.graph_span_eq_kernel.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (E : Option V → Option V → Prop) :
+  Submodule.span Paper04.F (GraphicIncidence.edgeVectors E) = LinearMap.ker (Paper04.blockMap (Paper04.graphBlocks E))
+'Paper04.graph_rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.graph_rank_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (E : Option V → Option V → Prop) :
+  Module.finrank Paper04.F ↥(Submodule.span Paper04.F (GraphicIncidence.edgeVectors E)) + (Paper04.rootless E).card =
+    Fintype.card V
+'Paper04.StarModel.Selection.edgeVectors_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.Selection.edgeVectors_eq.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] {M : Paper04.StarModel V G} (S : M.Selection) :
+  GraphicIncidence.edgeVectors S.edges = Set.range S.vec
+'Paper04.StarModel.Selection.span_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.Selection.span_reachable.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] {M : Paper04.StarModel V G} (S : M.Selection) {x : V → Paper04.K2} (hx : x ∈ S.space) :
+  M.reachable x
+'Paper04.StarModel.reachable_iff_maximum_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.reachable_iff_maximum_span.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) (hcomp : M.Completion) (x : V → Paper04.K2) :
+  M.reachable x ↔ ∃ S, S.maximum ∧ x ∈ S.space
+'Paper04.PartitionWitness.unhit_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.PartitionWitness.unhit_block.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] {M : Paper04.StarModel V G}
+  (P : Paper04.PartitionWitness M I) (a : G → Option V) (ha : M.valid a) (E : Finset V)
+  (he : M.value a = GraphicRepair.flip P.target E) (i : I) (hunhit : ∀ g ∈ P.crossing, P.label (a g) ≠ some i) :
+  ∃ v ∈ P.blocks i, v ∈ E
+'Paper04.PartitionWitness.partition_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.PartitionWitness.partition_lower_bound.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] {M : Paper04.StarModel V G}
+  (P : Paper04.PartitionWitness M I) (E : Finset V) (he : M.reachable (GraphicRepair.flip P.target E)) :
+  Fintype.card I ≤ P.crossing.card + E.card
+'Paper04.StarModel.maximum_blocks_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.maximum_blocks_card.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S T : M.MaxSelection) :
+  (Paper04.rootless (↑S).edges).card = (Paper04.rootless (↑T).edges).card
+'Paper04.StarModel.reachable_iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.reachable_iff_blocks.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (hcomp : M.Completion) (S : M.MaxSelection) (x : V → Paper04.F) :
+  M.reachable x ↔ GraphicRepair.covered (M.maxBlocks S) x
+'Paper04.StarModel.commonOdd_from_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.commonOdd_from_partition.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] (M : Paper04.StarModel V G)
+  (hcomp : M.Completion) (S : M.MaxSelection) (P : Paper04.PartitionWitness M I)
+  (htight : Fintype.card I = P.crossing.card + (Paper04.rootless (↑S).edges).card) :
+  GraphicRepair.commonOdd (M.maxBlocks S) P.target
+'Paper04.StarModel.deepest_hole_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.deepest_hole_coset.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] (M : Paper04.StarModel V G)
+  (hcomp : M.Completion) (S : M.MaxSelection) (P : Paper04.PartitionWitness M I)
+  (htight : Fintype.card I = P.crossing.card + (Paper04.rootless (↑S).edges).card) (x : V → Paper04.F) :
+  (∀ (E : Finset V), M.reachable (GraphicRepair.flip x E) → (Paper04.rootless (↑S).edges).card ≤ E.card) ↔
+    ∀ (y : V → Paper04.F), (M.reachable fun v => y v + (x v + P.target v)) ↔ M.reachable y
+'Paper04.StarModel.radius_certificate_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.radius_certificate_graphic.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] (M : Paper04.StarModel V G)
+  (hcomp : M.Completion) (S : M.MaxSelection) (P : Paper04.PartitionWitness M I)
+  (htight : Fintype.card I = P.crossing.card + (Paper04.rootless (↑S).edges).card) :
+  (∀ (E : Finset V), M.reachable (GraphicRepair.flip P.target E) → (Paper04.rootless (↑S).edges).card ≤ E.card) ∧
+    ∀ (x : V → Paper04.F), ∃ E, M.reachable (GraphicRepair.flip x E) ∧ E.card ≤ (Paper04.rootless (↑S).edges).card
+'Paper04.StarModel.residual_radius_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.residual_radius_graphic.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] (M : Paper04.StarModel V G)
+  (hcomp : M.Completion) (S : M.MaxSelection) (P : Paper04.PartitionWitness M I)
+  (htight : Fintype.card I = P.crossing.card + (Paper04.rootless (↑S).edges).card) (R : Paper04.RankModel V)
+  (hbase : ∀ (B : Finset V), R.basis B ↔ GraphicRepair.onePer (M.maxBlocks S) B) (J : Finset V) :
+  (∀ (E : Finset V), M.reachable (GraphicRepair.flip P.target E) → R.rank Finset.univ - R.rank J ≤ (E \ J).card) ∧
+    ∀ (x : V → Paper04.F), ∃ E, M.reachable (GraphicRepair.flip x E) ∧ (E \ J).card ≤ R.rank Finset.univ - R.rank J
+'Paper04.StarModel.universal_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.universal_graphic.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] (M : Paper04.StarModel V G)
+  (hcomp : M.Completion) (S : M.MaxSelection) (P : Paper04.PartitionWitness M I)
+  (htight : Fintype.card I = P.crossing.card + (Paper04.rootless (↑S).edges).card) (J : Finset V) :
+  (∀ (x : V → Paper04.F), ∃ E ⊆ J, M.reachable (GraphicRepair.flip x E)) ↔
+    ∃ B ⊆ J, GraphicRepair.onePer (M.maxBlocks S) B
+'Paper04.StarModel.monotone_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.monotone_graphic.{u_1, u_2, u_3, u_4} {V : Type u_1} {G : Type u_2} {I : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] [DecidableEq I] (M : Paper04.StarModel V G) {W : Type u_4}
+  [Preorder W] (hcomp : M.Completion) (S : M.MaxSelection) (P : Paper04.PartitionWitness M I)
+  (htight : Fintype.card I = P.crossing.card + (Paper04.rootless (↑S).edges).card) (c : Finset V → W)
+  (hc : ∀ (A B : Finset V), A ⊆ B → c A ≤ c B) (B : Finset V) (hB : GraphicRepair.onePer (M.maxBlocks S) B)
+  (hmin : ∀ (J : Finset V), GraphicRepair.onePer (M.maxBlocks S) J → c B ≤ c J) :
+  M.reachable (GraphicRepair.flip P.target B) ∧
+    (∀ (J : Finset V), M.reachable (GraphicRepair.flip P.target J) → c B ≤ c J) ∧
+      ∀ (x : V → Paper04.F), ∃ E, M.reachable (GraphicRepair.flip x E) ∧ c E ≤ c B
+'Paper04.RankModel.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RankModel.submodular.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (R : Paper04.RankModel E)
+  (A B : Finset E) : R.rank (A ∪ B) + R.rank (A ∩ B) ≤ R.rank A + R.rank B
+'Paper04.RankModel.closes_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RankModel.closes_sdiff.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (R : Paper04.RankModel E) {T : Finset E}
+  (ht : R.indep T) (x : E) (D : Finset E) (hx : R.closes T x) (hd : ∀ e ∈ D, R.closes (T.erase e) x) :
+  R.closes (T \ D) x
+'Paper04.RankModel.dominates_trans' depends on axioms: [propext, Quot.sound]
+Paper04.RankModel.dominates_trans.{u_1} {E : Type u_1} [DecidableEq E] [Fintype E] (R : Paper04.RankModel E)
+  {A B C : Finset E} (hAB : R.dominates A B) (hBC : R.dominates B C) : R.dominates A C
+'Paper04.OccurrenceRank.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.OccurrenceRank.model.{u_1, u_2} {E : Type u_1} {X : Type u_2} [DecidableEq E] [Fintype E] [AddCommGroup X]
+  [Module Paper04.OccurrenceRank.K X] [FiniteDimensional Paper04.OccurrenceRank.K X] (v : E → X) : Paper04.RankModel E
+'Paper04.OccurrenceRank.indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.OccurrenceRank.indep_iff.{u_1, u_2} {E : Type u_1} {X : Type u_2} [DecidableEq E] [Fintype E] [AddCommGroup X]
+  [Module Paper04.OccurrenceRank.K X] [FiniteDimensional Paper04.OccurrenceRank.K X] (v : E → X) (S : Finset E) :
+  (Paper04.OccurrenceRank.model v).indep S ↔ LinearIndependent Paper04.OccurrenceRank.K fun i => v ↑i
+'Paper04.OccurrenceRank.dominates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.OccurrenceRank.dominates_iff.{u_1, u_2} {E : Type u_1} {X : Type u_2} [DecidableEq E] [Fintype E]
+  [AddCommGroup X] [Module Paper04.OccurrenceRank.K X] [FiniteDimensional Paper04.OccurrenceRank.K X] (v : E → X)
+  (A B : Finset E) :
+  (Paper04.OccurrenceRank.model v).dominates B A ↔ Paper04.OccurrenceRank.space v A ≤ Paper04.OccurrenceRank.space v B
+'Paper04.TransversalCompletion.completion_and_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.TransversalCompletion.completion_and_tight.{u_1, u_2} {E : Type u_1} {G : Type u_2} [Fintype E] [DecidableEq E]
+  [Fintype G] [DecidableEq G] (R : Paper04.RankModel E) (color : E → G) (D Q : Finset E)
+  (hq : Paper04.TransversalCompletion.good R color D Q) :
+  ∃ S,
+    Paper04.TransversalCompletion.good R color D S ∧
+      R.dominates S Q ∧
+        (∀ (T : Finset E), Paper04.TransversalCompletion.good R color D T → T.card ≤ S.card) ∧
+          ∃ A,
+            R.dominates (Paper04.TransversalCompletion.part color S A) (Paper04.TransversalCompletion.part color D A) ∧
+              ∀ g ∉ A, g ∈ Finset.image color S
+'Paper04.TransversalCompletion.tight_of_localMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.TransversalCompletion.tight_of_localMax.{u_1, u_2} {E : Type u_1} {G : Type u_2} [Fintype E] [DecidableEq E]
+  [Fintype G] [DecidableEq G] (R : Paper04.RankModel E) (color : E → G) (D : Finset E) {S Q : Finset E}
+  (hs : Paper04.TransversalCompletion.good R color D S) (hq : R.dominates S Q)
+  (hm : Paper04.TransversalCompletion.locallyMax R color D S Q) :
+  ∃ A,
+    R.dominates (Paper04.TransversalCompletion.part color S A) (Paper04.TransversalCompletion.part color D A) ∧
+      ∀ g ∉ A, g ∈ Finset.image color S
+'Paper04.RadoRank.rho_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RadoRank.rho_tight.{u_1, u_2} {E : Type u_1} {G : Type u_2} [Fintype E] [DecidableEq E] [Fintype G]
+  [DecidableEq G] (R : Paper04.RankModel E) (c : E → G) (D : Finset E) (J : Finset G) :
+  ∃ A ⊆ J, Paper04.RadoRank.rho R c D J = R.rank (Paper04.TransversalCompletion.part c D A) + (J \ A).card
+'Paper04.RadoRank.rho_submod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RadoRank.rho_submod.{u_1, u_2} {E : Type u_1} {G : Type u_2} [Fintype E] [DecidableEq E] [Fintype G]
+  [DecidableEq G] (R : Paper04.RankModel E) (c : E → G) (D : Finset E) (J K : Finset G) :
+  Paper04.RadoRank.rho R c D (J ∪ K) + Paper04.RadoRank.rho R c D (J ∩ K) ≤
+    Paper04.RadoRank.rho R c D J + Paper04.RadoRank.rho R c D K
+'Paper04.RadoRank.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.RadoRank.model.{u_1, u_2} {E : Type u_1} {G : Type u_2} [Fintype E] [DecidableEq E] [Fintype G] [DecidableEq G]
+  (R : Paper04.RankModel E) (c : E → G) (D : Finset E) : Paper04.RankModel G
+'Paper04.StarModel.completion_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.completion_proof.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) : M.Completion
+'Paper04.StarModel.maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.maximum_exists.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) : ∃ S, S.maximum
+'Paper04.StarModel.coords_reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.coords_reachable_iff.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (J : Finset V) (x : V → Paper04.F) :
+  (M.withCoords J).reachable x ↔ ∃ E ⊆ J, M.reachable (GraphicRepair.flip x E)
+'Paper04.StarModel.coords_univ_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.coords_univ_reachable.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (x : V → Paper04.F) : (M.withCoords Finset.univ).reachable x
+'Paper04.StarModel.commonOdd_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.commonOdd_exists.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) : ∃ x, GraphicRepair.commonOdd (M.maxBlocks S) x
+'Paper04.StarModel.deepestTarget_commonOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.deepestTarget_commonOdd.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) :
+  GraphicRepair.commonOdd (M.maxBlocks S) (M.deepestTarget S)
+'Paper04.StarModel.unconditional_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.unconditional_radius.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) :
+  (∀ (E : Finset V),
+      M.reachable (GraphicRepair.flip (M.deepestTarget S) E) → (Paper04.rootless (↑S).edges).card ≤ E.card) ∧
+    ∀ (x : V → Paper04.F), ∃ E, M.reachable (GraphicRepair.flip x E) ∧ E.card ≤ (Paper04.rootless (↑S).edges).card
+'Paper04.StarModel.unconditional_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.unconditional_coset.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (x : V → Paper04.F) :
+  (∀ (E : Finset V), M.reachable (GraphicRepair.flip x E) → (Paper04.rootless (↑S).edges).card ≤ E.card) ↔
+    ∀ (y : V → Paper04.F), (M.reachable fun v => y v + (x v + M.deepestTarget S v)) ↔ M.reachable y
+'Paper04.StarModel.unconditional_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.unconditional_universal.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (J : Finset V) :
+  (∀ (x : V → Paper04.F), ∃ E ⊆ J, M.reachable (GraphicRepair.flip x E)) ↔
+    ∃ B ⊆ J, GraphicRepair.onePer (M.maxBlocks S) B
+'Paper04.StarModel.unconditional_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.unconditional_monotone.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) {W : Type u_3} [Preorder W] (S : M.MaxSelection)
+  (c : Finset V → W) (hc : ∀ (A B : Finset V), A ⊆ B → c A ≤ c B) (B : Finset V)
+  (hB : GraphicRepair.onePer (M.maxBlocks S) B)
+  (hmin : ∀ (J : Finset V), GraphicRepair.onePer (M.maxBlocks S) J → c B ≤ c J) :
+  (M.reachable (GraphicRepair.flip (M.deepestTarget S) B) ∧
+      ∀ (J : Finset V), M.reachable (GraphicRepair.flip (M.deepestTarget S) J) → c B ≤ c J) ∧
+    ∀ (x : V → Paper04.F), ∃ E, M.reachable (GraphicRepair.flip x E) ∧ c E ≤ c B
+'Paper04.StarModel.coords_good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.coords_good_iff.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (J : Finset V) (T : Finset (Paper04.StarModel.Occurrence V (G ⊕ V))) :
+  Paper04.TransversalCompletion.good (M.withCoords Finset.univ).occRank Prod.fst
+      (Paper04.TransversalCompletion.part Prod.fst (M.withCoords Finset.univ).available
+        (Paper04.StarModel.coordColors J))
+      T ↔
+    Paper04.TransversalCompletion.good (M.withCoords J).occRank Prod.fst (M.withCoords J).available T
+'Paper04.StarModel.coordRho_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.coordRho_eq_max.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (J : Finset V) (S : (M.withCoords J).MaxSelection) :
+  M.coordRho J = (↑S).used.card
+'Paper04.StarModel.universal_iff_coord_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.universal_iff_coord_full.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) (J : Finset V) :
+  (∀ (x : V → Paper04.F), ∃ E ⊆ J, M.reachable (GraphicRepair.flip x E)) ↔ M.coordRho J = Fintype.card V
+'Paper04.StarModel.repairRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.repairRank.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) : Paper04.RankModel V
+'Paper04.StarModel.repair_basis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.repair_basis_iff.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (B : Finset V) :
+  M.repairRank.basis B ↔ GraphicRepair.onePer (M.maxBlocks S) B
+'Paper04.StarModel.unconditional_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.unconditional_residual.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (J : Finset V) :
+  (∀ (E : Finset V),
+      M.reachable (GraphicRepair.flip (M.deepestTarget S) E) →
+        M.repairRank.rank Finset.univ - M.repairRank.rank J ≤ (E \ J).card) ∧
+    ∀ (x : V → Paper04.F),
+      ∃ E, M.reachable (GraphicRepair.flip x E) ∧ (E \ J).card ≤ M.repairRank.rank Finset.univ - M.repairRank.rank J
+'Paper04.StarModel.projected_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.projected_attains.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {X : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [AddCommGroup X] [Module Paper04.F X] [FiniteDimensional Paper04.F X]
+  (M : Paper04.StarModel V G) (q : (V → Paper04.F) →ₗ[Paper04.F] X) :
+  ∃ S, Module.finrank Paper04.F ↥(Submodule.map q (↑S).space) = M.projectedRho q
+'Paper04.StarModel.period_iff_projected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.period_iff_projected_rank.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V]
+  [Fintype G] [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (w : V → Paper04.F) (hw : w ≠ 0) :
+  (∀ (y : V → Paper04.F), (M.reachable fun v => y v + w v) ↔ M.reachable y) ↔
+    M.projectedRho (Submodule.span Paper04.F {w}).mkQ + 1 = (↑S).used.card
+'Paper04.StarModel.period_iff_max_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.period_iff_max_spans.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (w : V → Paper04.F) :
+  (∀ (y : V → Paper04.F), (M.reachable fun v => y v + w v) ↔ M.reachable y) ↔ ∀ (T : M.MaxSelection), w ∈ (↑T).space
+'Paper04.StarModel.max_rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.max_rank_count.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) :
+  (↑S).used.card + (Paper04.rootless (↑S).edges).card = Fintype.card V
+'Paper04.StarModel.repairRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.repairRank_eq.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (J : Finset V) : M.repairRank.rank J = M.coordRho J - M.coordRho ∅
+'Paper04.StarModel.repairRank_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.repairRank_full.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) :
+  M.repairRank.rank Finset.univ = (Paper04.rootless (↑S).edges).card
+'Paper04.StarModel.maximum_tight_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.maximum_tight_colors.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) :
+  ∃ A,
+    M.occRank.dominates (Paper04.TransversalCompletion.part Prod.fst (↑S).occurrences A)
+        (Paper04.TransversalCompletion.part Prod.fst M.available A) ∧
+      ∀ g ∉ A, g ∈ (↑S).used
+'Paper04.StarModel.partitionOf_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.partitionOf_tight.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S : M.MaxSelection) (A : Finset G)
+  (hdom :
+    M.occRank.dominates (Paper04.TransversalCompletion.part Prod.fst (↑S).occurrences A)
+      (Paper04.TransversalCompletion.part Prod.fst M.available A))
+  (hocc : ∀ g ∉ A, g ∈ (↑S).used) :
+  Fintype.card { x // x ∈ Paper04.rootless ((↑S).restrictColors A).edges } =
+    (M.partitionOf S A hdom).crossing.card + (Paper04.rootless (↑S).edges).card
+'GraphicRepair.repair_contains_onePer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.repair_contains_onePer.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V]
+  [Fintype I] [DecidableEq I] (s : T → I → Finset V) (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h)
+  (J : Finset V) (hJ : GraphicRepair.covered s (GraphicRepair.flip h J)) : ∃ B ⊆ J, GraphicRepair.onePer s B
+'GraphicRepair.repair_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+GraphicRepair.repair_dominates.{u_1, u_2, u_3} {V : Type u_1} {I : Type u_2} {T : Type u_3} [DecidableEq V] [Fintype I]
+  [DecidableEq I] (s : T → I → Finset V) (hd : ∀ (t : T) (i j : I), i ≠ j → Disjoint (s t i) (s t j))
+  (h : V → GraphicRepair.F) (hh : GraphicRepair.commonOdd s h) (J : Finset V)
+  (hJ : GraphicRepair.covered s (GraphicRepair.flip h J)) : GraphicRepair.universal s J
+'Paper04.StarModel.projected_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.projected_upper.{u_1, u_2, u_3} {V : Type u_1} {G : Type u_2} {X : Type u_3} [Fintype V]
+  [DecidableEq V] [Fintype G] [DecidableEq G] [AddCommGroup X] [Module Paper04.F X] [FiniteDimensional Paper04.F X]
+  (M : Paper04.StarModel V G) (q : (V → Paper04.F) →ₗ[Paper04.F] X) (S : M.MaxSelection) :
+  Module.finrank Paper04.F ↥(Submodule.map q (↑S).space) ≤ M.projectedRho q
+'Paper04.StarModel.maxBlocks_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper04.StarModel.maxBlocks_parity.{u_1, u_2} {V : Type u_1} {G : Type u_2} [Fintype V] [DecidableEq V] [Fintype G]
+  [DecidableEq G] (M : Paper04.StarModel V G) (S T : M.MaxSelection) (x : V → Paper04.F) :
+  x ∈ (↑T).space ↔ ∀ (i : { x // x ∈ Paper04.rootless (↑S).edges }), GraphicRepair.parity (M.maxBlocks S T i) x = 0

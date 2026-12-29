@@ -1,0 +1,12 @@
+<run-directory>/source/StarTight.lean:51:0: warning: automatically included section variable(s) unused in theorem 'Paper04.StarModel.Selection.restrict_occurrences':
+  [Fintype V]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.StarModel.commonOdd_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.deepestTarget_commonOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.unconditional_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.unconditional_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.unconditional_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.StarModel.unconditional_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]

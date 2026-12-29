@@ -1,0 +1,27 @@
+<run-directory>/source/PartitionCertificate.lean:22:0: warning: automatically included section variable(s) unused in theorem 'Paper04.PartitionWitness.disjoint_blocks':
+  [DecidableEq V]
+  [Fintype G]
+  [DecidableEq G]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/PartitionCertificate.lean:27:0: warning: automatically included section variable(s) unused in theorem 'Paper04.PartitionWitness.rep_mem':
+  [DecidableEq V]
+  [Fintype G]
+  [DecidableEq G]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [Fintype G] [DecidableEq G] [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/PartitionCertificate.lean:35:8: warning: automatically included section variable(s) unused in theorem '_private.PartitionCertificate.0.Paper04.PartitionWitness.delta_block':
+  [Fintype G]
+  [DecidableEq G]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/PartitionCertificate.lean:85:184: warning: try 'simp at h' instead of 'simpa using h'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Paper04.PartitionWitness.unhit_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.PartitionWitness.partition_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,30 @@
+'GraphicRepair.parity_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.repair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+<run-directory>/source/ParityCover.lean:84:8: warning: automatically included section variable(s) unused in theorem '_private.ParityCover.0.GraphicRepair.reps_injective':
+  [DecidableEq V]
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [Fintype I] [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/ParityCover.lean:136:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<run-directory>/source/ParityCover.lean:147:0: warning: automatically included section variable(s) unused in theorem 'GraphicRepair.repair_contains_onePer':
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/ParityCover.lean:188:7: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<run-directory>/source/ParityCover.lean:280:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GraphicRepair.parity_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.onePer_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.minimum_repairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.monotone_cost_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.deep_iff_commonOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.radius_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.period_iff_commonZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.deepest_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphicRepair.free_coordinates_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+'Portfolio.star_missing' does not depend on any axioms
+Portfolio.star_missing : List.filter (fun h => !Portfolio.starReach.contains h) (Portfolio.masks 4) = [15]
+'Portfolio.star_radius' does not depend on any axioms
+Portfolio.star_radius : Portfolio.radius 4 Portfolio.starReach = 1
+'Portfolio.star_repairs' does not depend on any axioms
+Portfolio.star_repairs :
+  ((List.range 4).all fun i =>
+      (Portfolio.masks 4).all fun h =>
+        Portfolio.starReach.contains h || Portfolio.starReach.contains (Portfolio.xorN h (2 ^ i) 4)) =
+    true
+'Portfolio.rankTwoFormulaStar' does not depend on any axioms
+Portfolio.rankTwoFormulaStar :
+  ((Portfolio.masks 4).all fun l => Portfolio.hStarFormula l == Portfolio.dot l 15 4) = true
+'Portfolio.holeRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Portfolio.holeRepair {V : Type} (H : V → Prop) (shift : V → V) (hshift : ∀ (x : V), H x → ¬H (shift x)) (x : V) :
+  ¬H x ∨ ¬H (shift x)

@@ -1,0 +1,34 @@
+<run-directory>/source/RadoRank.lean:12:8: warning: automatically included section variable(s) unused in theorem '_private.RadoRank.0.Paper04.RadoRank.empty_good':
+  [Fintype E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RadoRank.lean:28:8: warning: automatically included section variable(s) unused in theorem '_private.RadoRank.0.Paper04.RadoRank.part_mono':
+  [Fintype E]
+  [DecidableEq E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RadoRank.lean:32:8: warning: automatically included section variable(s) unused in theorem '_private.RadoRank.0.Paper04.RadoRank.part_inter':
+  [Fintype E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RadoRank.lean:34:8: warning: automatically included section variable(s) unused in theorem '_private.RadoRank.0.Paper04.RadoRank.part_union':
+  [Fintype E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/RadoRank.lean:37:8: warning: automatically included section variable(s) unused in theorem '_private.RadoRank.0.Paper04.RadoRank.image_subset':
+  [Fintype E]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [Fintype G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Paper04.RadoRank.rho_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.RadoRank.rho_submod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.RadoRank.model' depends on axioms: [propext, Classical.choice, Quot.sound]

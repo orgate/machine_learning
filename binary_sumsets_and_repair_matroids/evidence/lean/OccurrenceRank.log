@@ -1,0 +1,39 @@
+<run-directory>/source/OccurrenceRank.lean:15:0: warning: automatically included section variable(s) unused in theorem 'Paper04.OccurrenceRank.space_range':
+  [DecidableEq E]
+  [Fintype E]
+  [FiniteDimensional K X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] [Fintype E] [FiniteDimensional K X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/OccurrenceRank.lean:25:0: warning: automatically included section variable(s) unused in theorem 'Paper04.OccurrenceRank.space_mono':
+  [DecidableEq E]
+  [Fintype E]
+  [FiniteDimensional K X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] [Fintype E] [FiniteDimensional K X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/OccurrenceRank.lean:28:0: warning: automatically included section variable(s) unused in theorem 'Paper04.OccurrenceRank.space_union':
+  [Fintype E]
+  [FiniteDimensional K X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [FiniteDimensional K X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/OccurrenceRank.lean:31:0: warning: automatically included section variable(s) unused in theorem 'Paper04.OccurrenceRank.space_insert':
+  [Fintype E]
+  [FiniteDimensional K X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [FiniteDimensional K X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+<run-directory>/source/OccurrenceRank.lean:61:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+<run-directory>/source/OccurrenceRank.lean:62:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+<run-directory>/source/OccurrenceRank.lean:61:8: warning: 'exact finrank_range_le_card (K := K) (fun _ : Unit => v e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+<run-directory>/source/OccurrenceRank.lean:62:8: warning: 'exact finrank_range_le_card (fun _ : Unit => v e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+<run-directory>/source/OccurrenceRank.lean:109:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Paper04.OccurrenceRank.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.OccurrenceRank.indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper04.OccurrenceRank.dominates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

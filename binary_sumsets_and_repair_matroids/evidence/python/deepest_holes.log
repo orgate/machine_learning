@@ -1,0 +1,3 @@
+PASS: 320 exact star instances, seed=20261203
+deepest targets=1566; periods=1566; repair bases=560; free-coordinate sets=4080; deficient transversals=111; multiple deepest targets=210
+PASS: deepest-hole coset, projection-rank period test, common repair bases, universal-set characterization, residual-radius rank profile, nonadditive monotone costs, and the prior-art partition distance formula
