@@ -42,4 +42,4 @@ OK AuditMetric
 AuditMetric 6 axiom reports verified
 OK AuditPairs
 AuditPairs 16 axiom reports verified
-PASS Flagship I: 27 modules, 120 axiom reports across separate imports, including universal rank-two classification.
+PASS Binary sumsets: 27 modules, 120 axiom reports across separate imports, including universal rank-two classification.

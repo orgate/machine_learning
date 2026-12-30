@@ -3,3 +3,6 @@ __pycache__/
 *.olean
 *.ilean
 .DS_Store
+lean-env/.lake/
+lean-env/lake-manifest.json
+graphic/checks/clean_audit_*/

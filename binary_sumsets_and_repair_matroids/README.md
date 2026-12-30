@@ -1,39 +1,53 @@
 # Deepest holes and repair matroids of graphic and low-symplectic-rank binary sumsets
 
-Alfred Ajay Aureate Rajakumar • Independent Researcher • 30 December 2026
+A selection takes at most one edge from each star. Which vertices can we allow to change so that every prescribed parity pattern is attainable? The paper characterizes these universal sets by matroid spanning and constructs the deepest patterns in polynomial time. It also treats binary pairs whose alternating form has rank at most two.
 
-This project includes the paper in paper/ and the electronic supplement described in Section 14. The separate submission ZIP contains only the supplement. Both use the same verification sources. LeanCoverage.md maps the formal statements to the article. See evidence/lean/AuditPairs.log for the universal binary-pair theorem and evidence/lean/AuditMetric.log for the Hamming distance statements.
+This package accompanies Section 14. It includes the Lean sources, finite checks, pinned Lake configuration, integrity manifest and verification evidence. Start in the directory that contains replay.py. The paper and LaTeX source are in paper/.
 
-## Local installation
+## Python checks
 
-Extract BinarySumsets-Project.zip into machine_learning alongside the existing 01_complementary_minor_PIT Lake project. No dependency update is required when that project already has the matching cached revision. Keep the old FlagshipI folder separate. The runner resolves its own path and looks for this sibling project unless PNP_LEAN_ANCHOR is set.
+Use Python 3.10 or later without optimization. No third-party Python packages are required.
 
 ```bash
-cd "$HOME/Documents/Alfred/Personal/Github/machine_learning/binary_sumsets_and_repair_matroids"
-unset PNP_LEAN_ANCHOR
 python3 replay.py --python
+```
+
+## Lean audit
+
+The runner uses the existing sibling project `../01_complementary_minor_PIT` when no local `lean-env/lakefile.toml` is present. It reads the prepared mathlib checkout without updating it. From the directory containing replay.py, run
+
+```bash
+unset LEAN_ANCHOR PNP_LEAN_ANCHOR
 python3 replay.py
 ```
 
-Each run creates a fresh run-* folder. The final two success messages are documented in evidence/python/summary.txt and evidence/lean/summary.txt. The Lean run produces PASS.txt only after all audits. For limited memory, use JOBS=1 python3 replay.py. The Python suite requires Python 3.10 or newer and assertions enabled. It uses only the standard library. Neither check requires building the PDF.
+Set JOBS=1 for lower memory use. A clean project build produces a fresh run-* directory and writes PASS.txt after all seven audits pass. The expected total is 27 source modules and 120 axiom reports across separate imports. The 120 reports include two overlapping legacy names. The Lean toolchain is 4.19.0 and the mathlib revision is c44e0c8ee63ca166450922a373c7409c5d26b00b.
 
-## Independent reproduction
+If an existing Lake project already has the matching Git checkout and cached mathlib, set LEAN_ANCHOR to its absolute path and run python3 replay.py. The older variable PNP_LEAN_ANCHOR remains supported. The --prepared option is reserved for testing with a preassembled Linux mathlib tree and an explicit search path.
 
-Use Lean 4.19.0 and mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. The Linux verification used the matching mathlib release sources, manifest and compiled cache, with a preassembled LEAN_PATH. The internal --prepared option is for that setup. For a standard Lake project, the default runner checks the manifest and the tracked mathlib checkout, takes the dependency path from Lake and compiles the paper's modules into a new directory. The Mac path lookup is supplied for local replay. No claim is made that this revision was run on the author's computer.
+## Reading the results
 
-A reader with elan, git and no matching project may create a separate empty directory outside this repository with these two files. In lean-toolchain put the line `leanprover/lean4:v4.19.0`. In lakefile.toml put
+LeanCoverage.md maps the article to its formal results. See evidence/lean/AuditPairs.log and evidence/lean/AuditMetric.log for the exact theorem signatures, and evidence/python/ for finite regression results. In the arXiv archive the log files have an additional .txt extension. Recorded paths have been shortened for portability. Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux to check the distributed files. The top-level runner checks all formalized results listed in LeanCoverage.md. The algorithmic complexity arguments remain in the paper. The graphic/verify_clean.py helper covers only the original graphic development.
 
-```toml
+Keep local run directories and downloaded dependencies out of uploads. Raw compiler diagnostics may show local paths. In the project archive, compile the paper by running pdflatex twice on BinarySumsets.tex from paper/.
+
+## Standalone setup
+
+If the sibling project is unavailable, install elan and Git, then create an isolated Lake project outside this repository. Run this block in the project folder, using the same terminal for the replay.
+
+```bash
+export LEAN_ANCHOR="$(mktemp -d)"
+printf '%s\n' 'leanprover/lean4:v4.19.0' > "$LEAN_ANCHOR/lean-toolchain"
+cat > "$LEAN_ANCHOR/lakefile.toml" <<'TOML'
 name = "binary_sumsets_anchor"
 version = "0.1.0"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+TOML
+(cd "$LEAN_ANCHOR" && lake update && lake exe cache get) && python3 replay.py
 ```
 
-Run lake update then lake exe cache get in that new directory only. Export its absolute path as PNP_LEAN_ANCHOR before calling replay.py. The existing author project requires no update.
-
-Build the PDF by running pdflatex twice on BinarySumsets.tex from paper/. Bibliography entries are embedded. On macOS the integrity check is `shasum -a 256 -c SHA256SUMS` from the project root. The archived evidence is separate from new runs. The graphic/verify_clean.py runner checks only the frozen graphic layer and retains historical messaging. Use the top-level replay.py for the paper.
-
-Absolute directory prefixes in historical compiler logs are abbreviated as <run-directory>. The status line retains the original project nickname. This has no effect on compilation.
+The separate arXiv submission includes these two configuration files in anc/lean-env/. Its README describes the self-contained setup.

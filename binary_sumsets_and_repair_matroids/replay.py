@@ -9,7 +9,7 @@ import verify_clean as v
 if not __debug__ or sys.version_info<(3,10): sys.exit('Use Python 3.10+ without -O')
 rev='c44e0c8ee63ca166450922a373c7409c5d26b00b'
 run=Path(tempfile.mkdtemp(prefix='run-',dir=root))
-print('Logs',run,flush=True)
+print('Logs',run.name,flush=True)
 out=run/'olean'; out.mkdir()
 src=run/'source'; src.mkdir()
 env=os.environ.copy()
@@ -28,12 +28,14 @@ if '--python' in sys.argv:
     for f in sorted((g/'checks').glob('*.py'))+[root/'linear_queries.py',root/'regression.py',root/'exhaustive.py']:
         check(f.stem,[sys.executable,str(f)])
     print('PASS Python only');sys.exit()
-anchor=Path(os.environ.get('PNP_LEAN_ANCHOR',str(root.parent/'01_complementary_minor_PIT'))).expanduser().resolve()
+anchor=Path(os.getenv('LEAN_ANCHOR') or os.getenv('PNP_LEAN_ANCHOR') or (root/'lean-env' if (root/'lean-env'/'lakefile.toml').is_file() else root.parent/'01_complementary_minor_PIT')).expanduser().resolve()
 if '--prepared' in sys.argv:
     # Internal replay on a preassembled Linux mathlib source tree.
     lean=shutil.which('lean')
     assert (anchor/'source-revision').read_text().strip()==rev
 else:
+    if not (anchor/'lake-manifest.json').is_file():
+        sys.exit('No Lake manifest. Set LEAN_ANCHOR to the prepared project described in README.md.')
     manifest=json.loads((anchor/'lake-manifest.json').read_text())
     pkg=next(x for x in manifest['packages'] if x['name']=='mathlib')
     dep=anchor/manifest.get('packagesDir','.lake/packages')/'mathlib'
@@ -81,5 +83,5 @@ audit('AuditMetric',['GraphicMetric'],['Paper04.StarModel.'+a for a in ['flip_di
 audit('AuditPairs',['PairCost'],['BinaryPairs.'+a for a in [
     'cover','polar','symm_form','alt','factor','canonical','separate','normal','hole_test',
     'proper_formula','classification','repair','zero_full','period','coordinate_test','coordinate_cost']])
-msg='PASS Flagship I: 27 modules, 120 axiom reports across separate imports, including universal rank-two classification.'
+msg='PASS Binary sumsets: 27 modules, 120 axiom reports across separate imports, including universal rank-two classification.'
 (run/'PASS.txt').write_text(msg+'\n');print(msg)

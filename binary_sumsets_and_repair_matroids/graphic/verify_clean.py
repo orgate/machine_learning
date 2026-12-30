@@ -27,7 +27,7 @@ def main():
             ap.error('Missing or changed file: '+str(f)+'; no source files modified')
     print(f'PASS source fingerprints: {len(MANIFEST)} files', flush=True)
     if args.checks_only: return 0
-    anchor = Path(os.environ.get('PNP_LEAN_ANCHOR', str(repo.parent/'01_complementary_minor_PIT'))).resolve()
+    anchor = Path(os.getenv('LEAN_ANCHOR') or os.getenv('PNP_LEAN_ANCHOR') or (repo.parent/'lean-env' if (repo.parent/'lean-env'/'lakefile.toml').is_file() else repo.parent.parent/'01_complementary_minor_PIT')).expanduser().resolve()
     if not shutil.which('lake') or not (anchor/'lake-manifest.json').is_file():
         ap.error('Missing lake or mathlib anchor: '+str(anchor))
     run = repo/'checks'/('clean_audit_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
