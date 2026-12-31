@@ -4,7 +4,7 @@
 
 This paper studies polynomial observations of binary vectors satisfying $x_i((Cx)_i+\ell_i)=0$. It asks how many rows and columns must be deleted to express every observation of a given degree using matrix minors, and when local graph equations generate all low-degree identities.
 
-For a degree bound $d$, a common coefficient family works for both principal-system sums and nonsingular selectors. The upper bound of $2d$ is sharp for linear combinations of inverse minors. On once-subdivided graphs, every vanishing cubic has a certificate using multipliers of degree at most two. A ten-vertex Möbius ladder shows that this conclusion can fail on general graphs.
+For a degree bound $d$, a common coefficient family works for both principal-system sums and nonsingular selectors. The upper bound of $2d$ is sharp for linear combinations of inverse minors. On once-subdivided graphs, every vanishing cubic has a certificate using multipliers of degree at most two. A ten-vertex Möbius ladder shows that this conclusion can fail on general graphs. Local complementation preserves the dimension of the quotient of cubic identities by the static certificates.
 
 ## Read the paper and proofs
 
@@ -33,10 +33,10 @@ The expected pass lines are
 
 ```text
 Strict import audit passed: 59 distinct theorems
-Strict Mathlib audit passed: 113 theorems in 26 modules
+Strict Mathlib audit passed: 132 theorems in 27 modules
 ```
 
-Eight qualified declaration names occur in both inventories. The combined count is 164 distinct names. These counts include intermediate lemmas. The manuscript explains which arguments remain outside the formalization.
+Eight qualified declaration names occur in both inventories. The combined count is 183 distinct names. These counts include intermediate lemmas. The manuscript explains which arguments remain outside the formalization.
 
 ## Build the PDF
 

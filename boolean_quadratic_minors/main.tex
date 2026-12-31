@@ -30,7 +30,7 @@
 We study polynomial functions on binary vectors satisfying
 $x_i((Cx)_i+\ell_i)=0$ for every coordinate. For each principal subsystem we sum a polynomial of degree at most $d$ over its solutions in $\F$.
 We express these sums simultaneously using complementary minors obtained by deleting at most $2d$ rows and as many columns. The coefficients also represent evaluations on every nonsingular diagonal completion by minors of the padded inverse. A family of four-dimensional blocks makes the inverse-minor bound sharp for linear representations.
-For simple graphs the same evaluation problem concerns vertex sets inducing even degrees. We characterize the quadratic identities and prove that on every once-subdivided simple graph the cubic identities are linear combinations of the local equations with multipliers of degree at most two, allowing cancellation in degree four. A ten-vertex M\"obius ladder violates this conclusion for general graphs. A nonzero restriction of degree at most $d$ on a once-subdivision has a witness excluding at most $2d$ original vertices, and matchings attain this bound.
+For simple graphs the same evaluation problem concerns vertex sets inducing even degrees. We characterize the quadratic identities and prove that on every once-subdivided simple graph the cubic identities are linear combinations of the local equations with multipliers of degree at most two, allowing cancellation in degree four. A ten-vertex M\"obius ladder violates this conclusion for general graphs. The dimension of the gap between cubic identities and these certificates is invariant under local complementation. A nonzero restriction of degree at most $d$ on a once-subdivision has a witness excluding at most $2d$ original vertices, and matchings attain this bound.
 \end{abstract}
 
 \section{Introduction}
@@ -53,14 +53,14 @@ A polynomial identity on $X$ is a dependence among the monomial columns of the p
 
 \emph{Representing the rows.} Sections~2--4 express all principal moments of a degree-at-most-$d$ polynomial using one coefficient family and complementary minors with at most $2d$ rows and as many columns deleted. The same coefficients give evaluations through inverse minors on nonsingular selectors (Theorem~\ref{th:order}). The order $2d$ is optimal for this linear representation by inverse minors (Theorem~\ref{th:sharp}).
 
-\emph{Describing the column dependencies.} For simple graphs, the local equations span all quadratic identities (Proposition~\ref{pr:quadratic}). In degree three we allow multipliers of degree at most two and cancellation of quartic terms. This suffices after subdividing every edge once (Theorem~\ref{th:sub}), but fails on the ten-vertex M\"obius ladder (Theorem~\ref{th:ladder}). On a once-subdivision, a nonzero restriction of degree at most $d$ can already be detected by omitting at most $2d$ original vertices (Theorem~\ref{th:exclude}). Section~7 describes the formal and computational checks.
+\emph{Describing the column dependencies.} For simple graphs, the local equations span all quadratic identities (Proposition~\ref{pr:quadratic}). In degree three we allow multipliers of degree at most two and cancellation of quartic terms. This suffices after subdividing every edge once (Theorem~\ref{th:sub}), but fails on the ten-vertex M\"obius ladder (Theorem~\ref{th:ladder}). On a once-subdivision, a nonzero restriction of degree at most $d$ can already be detected by omitting at most $2d$ original vertices (Theorem~\ref{th:exclude}). Corollary~\ref{co:lc} transports the cubic results along sequences of local complementations. Section~7 describes the formal and computational checks.
 
 \paragraph{Related work.}
 Chatterjee, Ghosh, Gurjar and Raj~\cite[Theorems 1.2--1.3]{cgg} test principal-minor equivalence and equality of determinants with rank-one variable coefficients. Here a single matrix gives a sum involving different row and column deletions. Joglekar~\cite[Theorems 1--2]{jog} bounds the number of read-once determinants in representations of the permanent and of an explicit block product. The latter result applies over every field. Our parameter is the largest order allowed in a linear span of minors of one prescribed family of inverses. We place no restriction on the number of summands.
 
-Gutin, Hao and Zhou~\cite[Theorem 2.1]{ghz} give a real weighted count of vertex sets satisfying prescribed degree parities. Our sums take values in $\F$, range over solutions on a fixed principal set, and allow weights depending on individual coordinates. Ai, Guo, Gutin and Zhou~\cite[Lemmas 3.1--3.2]{ai} give an affine local-complementation correspondence and a cover by three smaller families for a non-isolated pivot. Our graph proofs instead use incidence rows and cuts. Bortolotti and Mastrolilli~\cite[Sections 1 and 3]{bm} study polynomial-calculus ideal membership for constraint languages over the rationals. Here we specify the allowable multipliers in a binary Boolean quotient, where repeated variables collapse. This choice affects the degree comparison.
+Gutin, Hao and Zhou~\cite[Theorem 2.1]{ghz} give a real weighted count of vertex sets satisfying prescribed degree parities. Our sums take values in $\F$, range over solutions on a fixed principal set, and allow weights depending on individual coordinates. Ai, Guo, Gutin and Zhou~\cite[Lemmas 3.1--3.2]{ai} give an affine local-complementation correspondence and a cover by three smaller families for a non-isolated pivot. We use their affine map to transport certificates in Corollary~\ref{co:lc}. Bortolotti and Mastrolilli~\cite{bm} study bounded-degree polynomial-calculus certificates for ideal membership. Here we specify the allowable multipliers in a binary Boolean quotient, where repeated variables collapse. This choice affects the degree comparison.
 
-Deng and Zhang~\cite[Theorem 1]{dz} connect stability with the existence of a real matrix detecting the principal minors of a symmetric binary matrix. Our selector formula allows nonsymmetric matrices and uses different deleted row and column sets. Gouveia, Laurent, Parrilo and Thomas~\cite{glpt} study the vanishing ideal of cycles of a binary matroid via theta bodies. In a once-subdivision, fixing all original vertices to one leaves a cycle space. The cubic identities here must also hold as the original vertices vary, including when both ends of a selected edge are absent.
+Brijder and Hoogeboom~\cite{bh} describe how principal pivot transforms permute the nullities of principal submatrices. Our moments depend also on the right-hand side and the polynomial weight. Deng and Zhang~\cite{dz} connect stability with the existence of a real matrix detecting the principal minors of a symmetric binary matrix. Our selector formula allows nonsymmetric matrices and uses different deleted row and column sets. Gouveia, Laurent, Parrilo and Thomas~\cite{glpt} study the vanishing ideal of cycles of a binary matroid via theta bodies. In a once-subdivision, fixing all original vertices to one leaves a cycle space. The cubic identities here must also hold as the original vertices vary, including when both ends of a selected edge are absent.
 
 \section{Principal moments and diagonal changes}
 For $J\subseteq N$ let $C[J]=C[J,J]$ and define
@@ -348,17 +348,50 @@ $\mathcal B^3(L_0)=\Id_3(X_G)$ &81& Yes\\ \hline
 \end{table}
 
 For replication, order monomials by increasing degree and eliminate using the highest nonzero coordinate as pivot. Rows with pivot of degree at most three span the intersection with $U$, because a combination using a higher pivot retains its largest such pivot. There are 176 cubic-or-lower coordinates and evaluation rank 95. The full static rank is 279 and the rank in the quartic projection is 199, giving $279-199=80$. The equality $\mathcal B^2(L_0)=S(G)$ follows directly since the first update creates no quartics. Testing the rank after adjoining $P$ detects membership.
+
+\subsection*{Local complementation}
+Local complementation at a vertex $j$ toggles adjacency between each pair of distinct neighbours of $j$ and leaves all other adjacencies unchanged. Write $G*j$ for the resulting graph. For a graph $G$ put
+\[
+     \mathcal D(G)=\Id_3(X_G)/S(G).
+\]
+This quotient measures which cubic identities the static certificates miss.
+
+\begin{corollary}\label{co:lc}
+If $G'$ is obtained from a finite simple graph $G$ by a sequence of local complementations, then $\mathcal D(G')$ and $\mathcal D(G)$ are linearly isomorphic. In particular, static cubic completeness is invariant under local complementation.
+\end{corollary}
+\begin{proof}
+It suffices to treat $G'=G*j$. Let $A,A'$ be the two adjacency matrices. Use the affine involution of Ai, Guo, Gutin and Zhou~\cite[Lemma 3.1]{ai},
+\[
+ b=(Ax)_j,\qquad y=\varphi(x)=x+(1+b)e_j,
+\]
+where $e_j$ is the $j$th unit vector. Since $A_{jj}=0$, changing $x_j$ leaves $b$ unchanged. The key point for certificates is that the individual generators agree on the whole cube after substitution. Indeed, writing $q'_i$ for the generators of $G'$, we have $(A'y)_j=b$, so
+\[
+ q'_j(y)=(x_j+1+b)b=x_j b.
+\]
+At a neighbour $i$ the toggled edges contribute $b+x_i$ to the change in the neighbour sum, and changing the bit at $j$ contributes $1+b$. Hence
+\[
+ q'_i(y)=x_i\big((Ax)_i+1+x_i\big)=q_i(x).
+\]
+At every other vertex both factors are unchanged. These identities use Boolean reduction.
+
+Pullback $P\mapsto P\circ\varphi$ preserves each degree filtration in both directions since $\varphi$ is affine and self-inverse. It carries the cubic vanishing kernel of $G'$ onto that of $G$. Moreover, it takes $m q'_i$ to $(m\circ\varphi)q_i$, with the multiplier still of degree at most two whenever $m$ has that property. It therefore carries $W(G')$ onto $W(G)$ and their cubic intersections onto one another. Passing to the quotients and composing along the sequence proves the claim.
+\end{proof}
+
+By Theorem~\ref{th:sub}, every graph locally equivalent to a once-subdivision has static cubic completeness. By Theorem~\ref{th:ladder}, every graph locally equivalent to the ten-vertex M\"obius ladder fails it. The ranks in Table~\ref{ta:ranks} give quotient dimension one throughout the latter class. The affine substitution need not preserve which original vertices are omitted, so this argument does not transfer the exclusion bound of Theorem~\ref{th:exclude}.
+
 \paragraph{Further questions.}
 The M\"obius ladder separates the static space from the cubic kernel, yet one more application of $\mathcal B$ closes the gap. Does iteration of $\mathcal B$ recover the cubic kernel for every finite simple graph? A separate question is to characterize the graphs for which the static space already suffices.
 
 \section{Verification and scope}
-The \href{https://github.com/orgate/machine_learning/tree/main/boolean_quadratic_minors}{supplementary files on GitHub} in the \texttt{anc} directory (reference commit \texttt{0f0cbea}) contain Lean 4.19.0 proofs and exact Python computations. The Mathlib development identifies the Boolean polynomial quotient with functions on the binary cube. It represents degree at most $d$ by sums of squarefree monomials with at most $d$ factors. In Theorem~\ref{th:order}, \texttt{uniform} and \texttt{selector\_inverse} use the same coefficient function. Inactive indices carry an identity block in the system matrix and zero rows and columns in the padded inverse. The proof of \texttt{sharp\_matrix} in Theorem~\ref{th:sharp} sums the permutation expansion of each matrix minor directly over the block choices.
+The \href{https://github.com/orgate/machine_learning/tree/main/boolean_quadratic_minors}{supplementary files on GitHub} in the \texttt{anc} directory contain Lean 4.19.0 proofs and exact Python computations. The Mathlib development identifies the Boolean polynomial quotient with functions on the binary cube. It represents degree at most $d$ by sums of squarefree monomials with at most $d$ factors. In Theorem~\ref{th:order}, \texttt{uniform} and \texttt{selector\_inverse} use the same coefficient function. Inactive indices carry an identity block in the system matrix and zero rows and columns in the padded inverse. The proof of \texttt{sharp\_matrix} in Theorem~\ref{th:sharp} sums the permutation expansion of each matrix minor directly over the block choices.
 
 For Proposition~\ref{pr:quadratic}, \texttt{quadratic} derives vertex potentials from the vanishing condition and \texttt{moment\_rank} computes the rank. The proof of \texttt{subdivision} for Theorem~\ref{th:sub} separates active variables $z_e$ from inactive variables $y_e-z_e$ and uses linear projections onto incidence kernels. The proofs of \texttt{exclusion} and \texttt{matching\_sharp} give the bound and its sharpness in Theorem~\ref{th:exclude}. The accompanying notes describe these alternative proofs.
 
+For Corollary~\ref{co:lc}, \texttt{lc\_gen\_pull} proves the generator identity. The equivalence \texttt{lcQuotient} acts on the quotient of cubic vanishing functions by the static subspace, and \texttt{lc\_orbit} proves the quotient isomorphism, dimension invariance and preservation of completeness along any finite list of pivots. The numerical dimension for the ladder uses the separate rank computation.
+
 The standard-library development checks the finite certificate of Theorem~\ref{th:ladder} in a mask representation. The two developments are audited separately. Formal verification covers the indicated statements and representations. It does not extend to every statement of the manuscript, including the generating-polynomial corollary, the running-time estimates and the general subcubic witness lemma.
 
-The principal moment tests exhaust binary $C,\ell,T,J$ through $n=3$. A separate permutation-based determinant computation tests selectors in the same range. Graph checks exhaust labelled graphs through five vertices for Proposition~\ref{pr:quadratic} and original graphs through four vertices for Theorem~\ref{th:sub}. Finite tests do not establish these universal results.
+Direct principal moment checks exhaust binary $C,\ell,T,J$ through $n=4$. At $n=4$ a bit-parallel comparison of direct solution sums with the deletion formula covers $1{,}358{,}954{,}496$ cases including all toggles. A separate permutation computation tests inverse minors through $n=3$. Graph checks cover all labelled graphs on one through five vertices for Proposition~\ref{pr:quadratic}. For all $1{,}100$ original graphs through five vertices including the empty graph, rank tests check Theorem~\ref{th:sub} and the witness bound of Theorem~\ref{th:exclude} through degree three. Tests of Lemma~\ref{le:witness} cover $12{,}912$ subcubic graphs through six vertices. The generator identity in Corollary~\ref{co:lc} was checked on $168{,}146$ triples of graph, pivot and input through five vertices. These finite tests supplement the proofs.
 
 \paragraph{Disclosure.}
 OpenAI ChatGPT assisted substantially with mathematical exploration, proof development, literature searches, drafting, and the preparation and testing of Lean and Python code.
@@ -372,6 +405,9 @@ Preprint, 2026. \arx{2611.39564v1}.
 \bibitem{bm} A. Bortolotti and M. Mastrolilli.
 Ideal membership in polynomial calculus: complexity and reductions.
 Preprint, 2026. \arx{2609.28243v1}.
+\bibitem{bh} R. Brijder and H. J. Hoogeboom.
+Nullity invariance for pivot and the interlace polynomial.
+\arx{0912.0878}.
 \bibitem{cgg} A. Chatterjee, S. Ghosh, R. Gurjar and R. Raj.
 Characterizing and testing principal minor equivalence of matrices.
 Preprint, 2024. \arx{2410.01961v1}.
