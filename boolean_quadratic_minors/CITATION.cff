@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these verification materials."
+title: "Complementary minors and low-degree identities on Boolean quadratic varieties"
+type: software
+authors:
+  - family-names: "Rajakumar"
+    given-names: "Alfred Ajay Aureate"
+    affiliation: "Independent Researcher"
+    email: "aar653@nyu.edu"
+repository-code: "https://github.com/orgate/machine_learning"
+url: "https://github.com/orgate/machine_learning/commit/0f0cbea"
+preferred-citation:
+  type: unpublished
+  title: "Complementary minors and low-degree identities on Boolean quadratic varieties"
+  authors:
+    - family-names: "Rajakumar"
+      given-names: "Alfred Ajay Aureate"
+  notes: "Research manuscript with accompanying Lean 4 and Python verification materials."
