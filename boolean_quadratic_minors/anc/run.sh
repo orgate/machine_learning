@@ -5,7 +5,7 @@ unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1
 python3 -c 'import sys; assert sys.version_info >= (3,10) and __debug__'
 case "${1:-all}" in
-  all|--python) python3 regression.py; python3 extra.py; python3 completed.py ;;
+  all|--python) python3 regression.py; python3 extra.py; python3 completed.py; python3 FlagshipII_Matrix4.py; python3 FlagshipII_Extended_Checks.py ;;
   --lean-only) ;;
   *) echo 'Expected --python, --lean-only or no arguments'; exit 2 ;;
 esac

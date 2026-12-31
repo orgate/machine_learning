@@ -12,6 +12,7 @@ The tables identify the formal statements corresponding to the manuscript. Names
 | Proposition 5.1 | [quadratic](anc/advanced/Quadratic.lean), [quadratic_dimension](anc/advanced/Dimension.lean), [moment_rank](anc/advanced/MomentRank.lean) | For simple graphs, the cut description gives the dimension and degree-two moment rank. |
 | Theorem 5.2 | [global_lift](anc/advanced/Global.lean), [forms_static](anc/advanced/Static.lean), [subdivision](anc/advanced/Subdivision.lean), [quotient_subdivision](anc/advanced/Unified.lean) | Both directions of static cubic completeness, including the multiplier degree restriction. |
 | Theorem 5.3 | [exclusion and matching_sharp](anc/advanced/Support.lean) | Every nonzero restriction has a witness excluding at most twice the degree bound. Matchings attain the bound. |
+| Corollary 6.3 | [lc_gen_pull, lc_static_iff, lc_gap, lc_complete and lc_orbit](anc/advanced/LocalComplement.lean) | Generator equality on the whole cube, degree preservation, quotient equivalence and invariance of dimension and completeness for arbitrary sequences. |
 
 ## Separate finite certificate
 

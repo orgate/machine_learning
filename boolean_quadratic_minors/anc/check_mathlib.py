@@ -17,7 +17,7 @@ for mod,p in sorted(files.items()):
         if line.startswith('namespace '): ns=line.split()[1]
         if line.startswith('theorem '): names.append(ns+'.'+line.split()[1])
 required={'jacobi','uniform','selector_inverse','sharp_matrix','subdivision','quadratic',
-          'quadratic_dimension','exclusion','matching_sharp'}
+          'quadratic_dimension','exclusion','matching_sharp','lc_gen_pull','lc_static_iff','lc_complete','lc_gap','lc_orbit'}
 assert {'BooleanMinors.'+n for n in required} <= set(names)
 assert len(set(names))==len(names)
 assert set(names)==set((root/'advanced-names.txt').read_text().split())
