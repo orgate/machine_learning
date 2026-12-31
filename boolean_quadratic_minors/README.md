@@ -48,4 +48,4 @@ for pass in 1 2 3; do
 done
 ```
 
-The output is `main.pdf`. The reference version of the verification code is [commit 0f0cbea](https://github.com/orgate/machine_learning/commit/0f0cbea).
+The output is `main.pdf`. See the [project on GitHub](https://github.com/orgate/machine_learning/tree/main/boolean_quadratic_minors). The reference commit for the original verification code is `0f0cbea`.

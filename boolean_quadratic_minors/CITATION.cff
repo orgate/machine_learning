@@ -7,8 +7,8 @@ authors:
     given-names: "Alfred Ajay Aureate"
     affiliation: "Independent Researcher"
     email: "aar653@nyu.edu"
-repository-code: "https://github.com/orgate/machine_learning"
-url: "https://github.com/orgate/machine_learning/commit/0f0cbea"
+repository-code: "https://github.com/orgate/machine_learning/tree/main/boolean_quadratic_minors"
+url: "https://github.com/orgate/machine_learning/tree/main/boolean_quadratic_minors"
 preferred-citation:
   type: unpublished
   title: "Complementary minors and low-degree identities on Boolean quadratic varieties"
