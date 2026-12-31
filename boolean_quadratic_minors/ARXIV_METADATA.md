@@ -21,7 +21,7 @@ We study polynomial functions on binary vectors satisfying $x_i((Cx)_i+\ell_i)=0
 
 ## Comments
 
-10 pages. Lean 4 and Python verification materials are included as ancillary files. Section 7 describes the scope of formal verification.
+11 pages. Lean 4 and Python verification materials are included as ancillary files. Section 7 describes the scope of formal verification.
 
 ## Submission notes
 
