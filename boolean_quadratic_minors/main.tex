@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Complementary minors and low-degree identities on Boolean quadratic varieties},pdfauthor={Alfred Ajay Aureate Rajakumar}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{R_{\le d}}
+\newcommand{\setm}{\setminus}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\allowdisplaybreaks
+\raggedbottom
+\title{Complementary minors and low-degree identities\\on Boolean quadratic varieties}
+\renewcommand{\textasteriskcentered}{\ensuremath{*}}
+\author{Alfred Ajay Aureate Rajakumar\thanks{Independent Researcher. Email \href{mailto:aar653@nyu.edu}{aar653@nyu.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study polynomial functions on binary vectors satisfying
+$x_i((Cx)_i+\ell_i)=0$ for every coordinate. For each principal subsystem we sum a polynomial of degree at most $d$ over its solutions in $\F$.
+We express these sums simultaneously using complementary minors obtained by deleting at most $2d$ rows and as many columns. The coefficients also represent evaluations on every nonsingular diagonal completion by minors of the padded inverse. A family of four-dimensional blocks makes the inverse-minor bound sharp for linear representations.
+For simple graphs the same evaluation problem concerns vertex sets inducing even degrees. We characterize the quadratic identities and prove that on every once-subdivided simple graph the cubic identities are linear combinations of the local equations with multipliers of degree at most two, allowing cancellation in degree four. A ten-vertex M\"obius ladder violates this conclusion for general graphs. A nonzero restriction of degree at most $d$ on a once-subdivision has a witness excluding at most $2d$ original vertices, and matchings attain this bound.
+\end{abstract}
+
+\section{Two descriptions of an evaluation space}
+Let $N=\{1,\ldots,n\}$, $C\in\F^{N\times N}$, and let $\ell\in\F^N$ be fixed. Put
+\[
+ X=X(C,\ell)=\{x\in\F^N:x_i((Cx)_i+\ell_i)=0\text{ for all }i\in N\}.
+\]
+The $i$th equation imposes a linear condition only when coordinate $i$ is selected. Consequently a linear system on a prescribed set of coordinates can describe many points of $X$ at once. Which linear measurements of those systems suffice to recover a low-degree function on $X$? Conversely, which low-degree polynomials give the zero function?
+
+We work in $R=\F[x_i:i\in N]/(x_i^2+x_i:i\in N)$. Its squarefree monomials $x_T=\prod_{i\in T}x_i$ are a basis. Indeed evaluation on $\one_S$ gives the triangular matrix $[T\subseteq S]$ in inclusion order. Write $\R$ for the span with $|T|\le d$, where $d\ge0$, and $\Id_d(X)$ for the kernel of evaluation on $X$ in this space. For equations $x_i((Cx)_i+(Lx+b)_i)=0$ with an affine offset, replace $C$ by $C+L$ and $\ell$ by $b$ throughout, including in the minors.
+
+The first part describes the evaluation map by an explicit matrix of minors. Theorem~\ref{th:order} gives an upper bound independent of $n$ for fixed $d$. Theorem~\ref{th:sharp} proves optimality by a single parity test on each block. The second part describes the kernel when $C$ is a graph adjacency matrix and $\ell=0$. In particular, Theorems~\ref{th:sub} and~\ref{th:ladder} distinguish two situations in which the local equations have quite different power in degree three. A useful link is that each identity on $X$ is exactly a linear dependence among the corresponding columns of the principal moment matrix.
+
+\paragraph{Related work.}
+Chatterjee, Ghosh, Gurjar and Raj~\cite[Theorems 1.2--1.3]{cgg} test principal-minor equivalence and equality of determinants with rank-one variable coefficients. Here a single matrix gives a sum involving different row and column deletions. Joglekar~\cite[Theorems 1--2]{jog} bounds the number of read-once determinants in representations of the permanent and of an explicit block product. The latter result applies over every field. Our parameter is the largest order allowed in a linear span of minors of one prescribed family of inverses. We place no restriction on the number of summands.
+
+Gutin, Hao and Zhou~\cite[Theorem 2.1]{ghz} give a real weighted count of vertex sets satisfying prescribed degree parities. Our sums take values in $\F$, range over solutions on a fixed principal set, and allow weights depending on individual coordinates. Ai, Guo, Gutin and Zhou~\cite[Lemmas 3.1--3.2]{ai} give an affine local-complementation correspondence and a cover by three smaller families for a non-isolated pivot. Our graph proofs instead use incidence rows and cuts. Bortolotti and Mastrolilli~\cite[Sections 1 and 3]{bm} study polynomial-calculus ideal membership for constraint languages over the rationals. Here we specify the allowable multipliers in a binary Boolean quotient, where repeated variables collapse. This choice affects the degree comparison.
+
+Deng and Zhang~\cite[Theorem 1]{dz} connect stability with the existence of a real matrix detecting the principal minors of a symmetric binary matrix. Our selector formula allows nonsymmetric matrices and uses different deleted row and column sets. Gouveia, Laurent, Parrilo and Thomas~\cite{glpt} study the vanishing ideal of cycles of a binary matroid via theta bodies. In a once-subdivision, fixing all original vertices to one leaves a cycle space. The cubic identities here must also hold as the original vertices vary, including when both ends of a selected edge are absent.
+
+\section{Principal moments and diagonal changes}
+For $J\subseteq N$ let $C[J]=C[J,J]$ and define
+\[
+ L_J=\{x:\supp x\subseteq J,\ C[J]x_J=\ell_J\},\qquad
+ \m_P(J)=\sum_{x\in L_J}P(x).
+\]
+All sums, including empty sums, are in $\F$. An empty determinant equals one.
+Every $L_J$ is contained in $X$, and $x\in X$ belongs to $L_{\supp x}$.
+
+\begin{proposition}\label{pr:kernel}
+The map $P\mapsto(\m_P(J))_{J\subseteq N}$ on $\R$ has kernel $\Id_d(X)$. Its rows in monomial coordinates span the same space as the evaluation rows on $X$.
+\end{proposition}
+\begin{proof}
+Vanishing on $X$ gives zero moments. Otherwise choose $x\in X$ with $P(x)=1$ and inclusion-minimal support $J$ among such points. Every other point of $L_J$ has strictly smaller support, since a binary vector is determined by its support. Hence $\m_P(J)=1$. Both row spaces are annihilators of the same kernel under the coefficient pairing.
+\end{proof}
+
+A useful refinement is that evaluation rows at points $x$ with
+$\dim\ker C[\supp x]\le d$ already span the evaluation space.
+Indeed, if $J=\supp x$ and the nullity exceeds $d$, the nonempty affine system $L_J$ can be parametrized by more than $d$ free bits. Affine substitution preserves the degree bound, so every monomial omits a free bit and has zero total parity. The evaluation row at $x$ is therefore the sum of the other rows on $L_J$, all with smaller support. Induction proves the assertion.
+
+For $D\subseteq J$ put $B=C[J]+\diag(\one_D)$ on $J$ and change the right-hand side to $\ell_J+\one_D$. Denote the modified moment by $\m_P(J,D)$. If $B$ is nonsingular, let $M=M(J,D)$ be $B^{-1}$ padded with zeros on the other rows and columns. The unique solution padded with zeros is
+\[
+ f(J,D)=M(\ell+\one_D).
+\]
+We call $(J,D)$ in this case a selector. Distinct selectors can yield the same point. In each selected coordinate with $x_i=1$, the diagonal change and right-hand change cancel. Thus $f(J,D)\in X$.
+
+Every $J$ admits a selector. The determinant with independent diagonal indeterminates has multilinear top coefficient one, so it is nonzero at some binary assignment. For any $x\in X$, taking $J=\supp x$ makes $x_J$ the all-ones vector, a solution after every diagonal change on $J$. This proves that the selector image is $X$, including the empty support.
+
+For $I,K\subseteq N$ with $|I|=|K|$, set
+\[
+ A_{I,K}(J,D)=
+ \begin{cases}
+ \det B[J\setm K,J\setm I],&I\cup K\subseteq J,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Rows of the inverse correspond to deleted \emph{columns} of $B$. We abbreviate $A_{I,K}(J,\varnothing)$ to $A_{I,K}(J)$.
+
+\begin{lemma}\label{le:delete}
+Both $H=\m_P$ and $H=A_{I,K}$ satisfy
+\[
+ H(J,D)=\sum_{U\subseteq D} H(J\setm U,\varnothing).
+\]
+For a selector, $A_{I,K}(J,D)=\det M[I,K]$.
+\end{lemma}
+\begin{proof}
+Toggle $i\in D$ and add the two system indicators. If the old residual is $r$, the two row indicators sum to $(1+r)+(1+r+1+x_i)=1+x_i$. This forces $x_i=0$ and removes the row. Other rows then restrict to the smaller principal system. Iteration gives the formula with any weight $P$. For a minor expand in the toggled diagonal entries. A toggle on a deleted row or column contributes nothing, agreeing with the zero convention.
+
+For the last assertion suppose $I,K\subseteq J$. Write $E_S$ for the columns indexed by $S$ of the identity on $J$. Evaluate the determinant of
+$\left(\begin{smallmatrix}B&E_K\\ E_I^{\mathsf T}&0\end{smallmatrix}\right)$
+by expansion on the appended columns and rows, then by the Schur complement of $B$. The results are the complementary determinant and $\det B\det(B^{-1}[I,K])$, respectively. Signs disappear and $\det B=1$. Padding handles missing indices. This is Jacobi's complementary-minor identity in the present conventions.
+\end{proof}
+
+\begin{corollary}\label{co:span}
+The rows $(\det M[I,K])_{I,K}$, one for each selector and with all orders of minors included, span a space of dimension $2^n$.
+\end{corollary}
+\begin{proof}
+The raw rows $(A_{I,K}(J))_{I,K}$ are independent. Restricting to $I=K$ gives a triangular matrix with diagonal entries one. All selector rows lie in their span by Lemma~\ref{le:delete}. Choosing one selector for each $J$ gives a unit triangular transformation of the raw rows, proving the other inclusion.
+\end{proof}
+
+\section{How many rows and columns must be deleted?}
+\begin{theorem}\label{th:order}
+For every $P\in\R$ there are binary coefficients $\alpha_{I,K}$ depending only on $C,\ell,P$, supported on $|I|=|K|\le\min(2d,n)$, such that simultaneously
+\begin{align}
+ \m_P(J)&=\sum_{I,K}\alpha_{I,K}A_{I,K}(J) &&(J\subseteq N),\label{eq:raw}\\
+ P(f(J,D))&=\sum_{I,K}\alpha_{I,K}\det M(J,D)[I,K] &&((J,D)\text{ a selector}).\label{eq:sel}
+\end{align}
+\end{theorem}
+\begin{proof}
+Take $P=x_T$ and $t=|T|$. Define coefficients before choosing $J$. Set them to zero unless $T\subseteq I$ and $|K|=|I|\le 2t$. With a distinguished constant symbol $*$, put $b_{p,*}=1+\ell_p$ and $b_{p,q}=C_{pq}$. Define
+\[
+ \alpha_{I,K}=
+ \sum_{\substack{h:K\to I\cup\{*\}\\
+            |h^{-1}(q)|\ge2\ (q\in I\setm T)}}
+ \prod_{p\in K} b_{p,h(p)} .
+\]
+There is no condition on how often a member of $T$ occurs. If $T\nsubseteq J$ both sides of~\eqref{eq:raw} vanish. Otherwise the system indicator gives
+\[
+ \m_{x_T}(J)=\sum_{x\in\F^J} x_T
+       \prod_{p\in J}\left(1+\ell_p+\sum_{q\in J} C_{pq}x_q\right).
+\]
+An expanded term chooses one token in $J\cup\{*\}$ per row. Summing over each bit gives zero for an absent variable and one for any positive exponent. Thus we retain exactly the assignments covering every column of $J\setm T$.
+
+Let $R'$ consist of the columns of $J\setm T$ hit at least twice. These assignments use at least $|J|-t+|R'|$ rows, so $|R'|\le t$. Set $I=T\cup R'$ and let $K$ consist of rows assigned to $I$ or $*$. The other rows map bijectively to $J\setm I$, giving $|K|=|I|$. Conversely a map in the coefficient sum and any such bijection join to a covering assignment. Its repeated outside columns recover $R'$ exactly and its exceptional rows recover $K$. Hence every retained term occurs once.
+
+For fixed $I,K$ the weight factors over the two row sets. Summing on the ordinary rows gives the permanent of $C[J\setm K,J\setm I]$, equal to its determinant in $\F$. This proves~\eqref{eq:raw}, including $t=0$. Apply Lemma~\ref{le:delete} to both sides for a selector to get~\eqref{eq:sel}. Finally sum the coefficient arrays for the monomials of $P$.
+\end{proof}
+
+\begin{example}\label{ex:first}
+For $P=x_i$ the exceptional columns are $\{i\}$ or $\{i,q\}$ with $q\ne i$. In the second case both exceptional rows choose $q$. Consequently
+\[
+ f_i=\sum_p(1+\ell_p+C_{pi})M_{ip}
+   +\sum_{q\ne i}\sum_{p<r} C_{pq}C_{rq}\det M[\{i,q\},\{p,r\}].
+\]
+For example, take $C=\left(\begin{smallmatrix}0&1\\0&1\end{smallmatrix}\right)$,
+$\ell=0$, $J=\{1,2\}$ and $D=\{1\}$. Here $B=M=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $f=(1,0)^{\mathsf T}$. For $i=1$ the first sum is $1+1=0$ and the determinant term is one.
+\end{example}
+
+\begin{proposition}\label{pr:sym}
+If $C$ is symmetric, write $\delta(C)$ for its diagonal vector. Then
+$f=\delta(M)+M(\ell+\delta(C))$. For an adjacency matrix with $\ell=0$, coordinates of $f$ are diagonal entries of $M$ and $f_i f_j=\det M[\{i,j\},\{i,j\}]+M_{ij}$ for $i\ne j$.
+\end{proposition}
+\begin{proof}
+On $J$, take diagonals in $B^{-1}B(B^{-1})^{\mathsf T}=B^{-1}$. Mixed terms cancel in pairs and squares equal their bases. Thus $\delta(M)=M(\delta(C)+\one_D)$ after padding. The second formula follows by expanding a two-by-two determinant.
+\end{proof}
+This calculation is related to the symmetric diagonal range property in Minevich~\cite[Section 2]{mine}. It explains why the first-order obstruction below uses a nonsymmetric matrix.
+
+\begin{corollary}\label{co:poly}
+With $Z=\diag(z_1,\ldots,z_n)$ in a polynomial ring over $\F$,
+\[
+ \sum_{J\subseteq N}\m_P(J)\prod_{i\notin J}z_i
+ =\sum_{I,K}\alpha_{I,K}\det (C+Z)[N\setm K,N\setm I].
+\]
+This polynomial is zero exactly when $P\in\Id_d(X)$.
+\end{corollary}
+\begin{proof}
+Extract the coefficient of $\prod_{i\notin J}z_i$ on the right. If a deleted index lies outside $J$ it is zero. Otherwise expansion on the indicated diagonal positions leaves $A_{I,K}(J)$. Apply~\eqref{eq:raw} and Proposition~\ref{pr:kernel}.
+\end{proof}
+For a supplied list of squarefree monomials one may enumerate the two subsets of size at most $2d$ and at most $(2d+1)^{2d}$ maps per pair per monomial. Entries and parity accumulators use one bit, and index operations cost polynomial time in $n$ for fixed $d$. This constructs the expression without expanding all $2^n$ coefficients. It leaves the identity test for that expression as a separate problem.
+
+\section{A sharp bound for inverse minors}\label{sec:sharp}
+\begin{theorem}\label{th:sharp}
+For each $d\ge1$ there is a fixed binary $4d$-by-$4d$ matrix with $\ell=0$ and a degree-$d$ monomial whose values on all selectors lie outside the linear span of inverse minors of orders $0$ through $2d-1$.
+\end{theorem}
+\begin{proof}
+Encode a subset by $\sum_{i\in S}2^{i-1}$ and a binary row by the mask of its support. Use the matrix $C_0$ with rows $(7,13,8,12)$. Consider the following four selectors. The last column is the dot product of the first padded inverse row with $\one_D$.
+\[
+\begin{array}{cc|rrrr|c}
+J&D&\multicolumn{4}{c|}{\text{rows of }M}&f_1\\ \hline
+0&0&0&0&0&0&0\\
+9&0&1&0&0&8&0\\
+15&9&14&9&8&4&1\\
+15&15&15&9&8&12&0
+\end{array}
+\]
+For verification, the restricted matrix for mask $9$ is the identity. In the last two rows the modified matrices have row masks $(6,13,8,4)$ and $(6,15,12,4)$, respectively. Multiplication by the displayed inverses gives $(1,2,4,8)$ in both cases. The four padded inverses sum to zero entrywise. The four constant minors also sum to zero, whereas the last column sums to one.
+
+Take the direct sum of $d$ copies of $C_0$ and the product of their first-coordinate variables. Independently choosing one listed selector per block gives $4^d$ valid selectors. The observation sums to one on this family, by distributivity. Consider any inverse minor of order below $2d$. If some block has unequal row and column counts, no permutation term can be nonzero. Otherwise the minor factors into block minors, at least one of which has order at most one. Its parity over the four local choices is zero. Hence the whole minor sums to zero, as does every linear combination of such minors.
+\end{proof}
+This is a worst-case result for the specified linear representation. It puts no lower bound on nonlinear representations or on the time needed to compute an observation.
+
+\section{Even induced subgraphs and cubic identities}
+Let $G=(V,E)$ be a finite simple graph, take $C$ to be its adjacency matrix and $\ell=0$, and put
+\[
+ q_v=x_v\sum_{u\sim v}x_u,\qquad X_G=X(C,0).
+\]
+A point is in $X_G$ exactly when the selected vertices induce even degree at every selected vertex. Isolated selected vertices are allowed. We write $P(S)$ for $P(\one_S)$.
+
+\begin{proposition}\label{pr:quadratic}
+For a graph with $n$ vertices and $c$ connected components,
+\[
+ \Id_2(X_G)=\Span\{q_v:v\in V\},\qquad
+ \dim\Id_2(X_G)=n-c.
+\]
+The degree-two moment matrix has rank $1+\binom n2+c$.
+\end{proposition}
+\begin{proof}
+Each generator vanishes by definition. For the converse, evaluate a vanishing quadratic on the empty set, singletons and nonedge pairs. Only edge coefficients remain. The weights they give the edges sum to zero on every induced cycle. A chord splits a cycle into two shorter cycles and is counted twice. Induction gives zero weight on every cycle. In each component root a spanning tree and give each vertex the sum of weights on its root path. On a tree edge the two potentials sum to its weight. On any other edge its fundamental cycle gives the same conclusion. Thus the polynomial is the sum of the $q_v$ with coefficients equal to the potentials. Every closed walk also has weight zero, by splitting at repeated vertices and cancelling backtracks. The kernel of the map from potentials to edge weights consists of the componentwise constants. Subtract $n-c$ from $1+n+\binom n2$ and use Proposition~\ref{pr:kernel}.
+\end{proof}
+
+The same potential argument says that an edge vector orthogonal to every even edge set is a cut, meaning the sum of endpoint potentials on each edge. We use this on induced subgraphs of a graph before subdivision.
+
+Define the static space
+\[
+ W(G)=\Span\{x_Tq_v: |T|\le2,\ v\in V\}\subseteq R_{\le4},
+ \qquad S(G)=W(G)\cap R_{\le3}.
+\]
+Thus $S(G)\subseteq\Id_3(X_G)$. A combination must cancel all degree-four terms before it qualifies. Simply deleting quartic coordinates of each generator would give a different operation.
+
+\subsection{When every edge is subdivided once}
+For a finite simple graph $H=(U,F)$ write $G$ for its once-subdivision. Use $x_v$ for an original vertex and $y_e$ for the new vertex of edge $e=ab$. The generators are
+\[
+ q_v=x_v\sum_{e\ni v}y_e,\qquad q_e=y_e(x_a+x_b).
+\]
+For a fixed selected set $A\subseteq U$, crossing edges must have $y_e=0$. On $H[A]$ the selected edges must form an even edge set, called the active part. Edges with both ends outside $A$ can be chosen freely and are called inactive. These conditions also suffice.
+
+\begin{theorem}\label{th:sub}
+For the once-subdivision of every finite simple graph,
+$S(G)=\Id_3(X_G)$.
+\end{theorem}
+\begin{proof}
+Write $P\equiv Q$ if $P+Q\in W(G)$. We use this equivalence only additively, recording the multipliers when changing representatives. For each edge choose one endpoint $a_e$ and write $z_e=x_{a_e}y_e$. Switching endpoints changes $z_e$ by $q_e$, so a switch with a prefactor of degree at most two is allowed.
+
+\paragraph{Normal form.}
+Every independent set is feasible. Evaluating a vanishing cubic on independent supports in order of increasing size eliminates every coefficient with independent support. Each remaining monomial contains an incident pair $x_a y_e$ and at most one additional variable. Switching its endpoint costs at most a linear multiple of $q_e$. Since $y_e^2=y_e$, the resulting representative is
+\[
+ \sum_{e\in F} z_e\left(\alpha_e+\sum_{v\in U}\beta_{ev}x_v+
+                   \sum_{f\ne e}\gamma_{ef}y_f\right).
+\]
+When all original vertices are selected this becomes a quadratic in $y$ vanishing on the kernel of the vertex-edge incidence matrix. Such a quadratic is a sum of incidence rows times affine forms. Indeed choose independent incidence rows as the first linear coordinates and extend to a basis. In those coordinates setting the first coordinates to zero gives the zero Boolean polynomial. Every remaining monomial therefore contains one of them. Factor one out of each term and pull back the affine cofactors. Linear substitutions and Boolean reduction cannot increase degree.
+
+Subtract the same affine forms in $y$ times the corresponding $q_v$. Reorienting an incident pair again costs at most a linear multiple of $q_e$. Now the all-selected specialization is identically zero, so $\alpha_e=\sum_v\beta_{ev}$ and $\gamma_{ef}=\gamma_{fe}$. Fix an ordering of $F$ and write the remainder as $L+Q$, where
+\[
+ L=\sum_{e,v}\beta_{ev}z_e(1+x_v),\qquad
+ Q=\sum_{e<f}\gamma_{ef}(z_e y_f+z_f y_e).
+\]
+
+\paragraph{One excluded vertex.}
+Exclude just $v$. There is no inactive edge because $H$ is simple, and $Q$ evaluates to zero because every selected edge has both endpoints selected. Thus $(\beta_{ev})_{e\in E(H-v)}$ annihilates every even edge set of $H-v$. It is a cut. For its vertex potentials $p_i$, the sum $\sum_{i\ne v}p_i(1+x_v)q_i$ gives the required column of $L$ on edges avoiding $v$, up to endpoint switches with multiplier $1+x_v$. On an edge $iv$ the extraneous term $(1+x_v)x_i y_{iv}$ is $(1+x_v)q_{iv}$. A desired term on that edge is either this or zero. Consequently each column of $L$ belongs to $W(G)$, and $Q$ vanishes on $X_G$.
+
+\paragraph{Two excluded vertices.}
+If $e,f$ share an endpoint, orient both there. The pair cancels. The only possible correction terms are $y_fq_e$ and $y_eq_f$, one for each endpoint actually switched. For disjoint pairs the following equality holds in the Boolean ring:
+\[
+ z_e y_f+z_f y_e =
+ z_e y_f(1+x_{a_f})+z_f y_e(1+x_{a_e}).
+\]
+The two introduced quartics are equal. Each unordered disjoint pair contributes one term to each of its two edge groups. Group the right sides by the edge $f$ occurring in the factor $y_f(1+x_{a_f})$.
+
+Fix $f=ab$, with $a=a_f$. Exclude precisely $a,b$, select the inactive edge $f$, and take any even edge set on $H-\{a,b\}$. Simplicity makes $f$ the only inactive edge. In $Q$ the active-active terms cancel and the active-inactive terms give the sum of $\gamma_{ef}$ over the chosen active edges. Hence $(\gamma_{ef})_{e\in E(H-\{a,b\})}$ is a cut on that graph.
+
+Lift its potentials by summing $p_i y_f(1+x_a)q_i$ over $i\notin\{a,b\}$. For disjoint edges switch endpoints as necessary with multiplier $y_f(1+x_a)$. For $e=ic$ with $c\in\{a,b\}$ the unwanted contribution is
+\[
+ y_f(1+x_a)x_i y_e =
+ y_f(1+x_a)q_e+(1+x_a)x_c y_e y_f.
+\]
+The last term is zero if $c=a$ and is $(1+x_a)y_e q_f$ if $c=b$. Every multiplier has degree at most two. This proves membership of each grouped column in $W(G)$. Their sum is exactly the cubic $Q$. Reversing the reductions gives the asserted equality.
+\end{proof}
+
+\subsection{A sharp support bound}
+\begin{theorem}\label{th:exclude}
+If $P\in R_{\le d}$ is nonzero somewhere on $X_G$ for a once-subdivision, it is nonzero at a point excluding at most $2d$ original vertices. This bound is best possible.
+\end{theorem}
+\begin{proof}
+Fix a witness, let $A$ be its active edge set and $B$ its selected inactive edges. Keep the original $x$ fixed for now, retain $A$ and vary the bits of $B$ independently with all other edges zero. The resulting polynomial is nonzero. Choose a nonzero coefficient on $R'\subseteq B$ of size $j\le d$. With exclusion bits $z=\one+x$, the coefficient is the value at the original $z$ of
+\[
+ H_{R'}(z)=\sum_{T\subseteq R'}P(\one+z,\one_A+\one_T).
+\]
+Summing over all subsets removes every term missing any bit of $R'$, so the degree in $z$ is at most $d-j$. Fix the ends of $A$ selected and the ends of $R'$ excluded. These prescriptions are disjoint and preserve the original nonzero value. A nonzero multilinear polynomial of degree at most $k$ takes a nonzero value on a support of size at most $k$, by summing evaluations over subsets of a nonzero coefficient's support. Thus at most $d-j$ further exclusions suffice. One summand then gives a feasible witness, using at most $2j+d-j\le2d$ exclusions. On a matching of $d$ edges the product of all $y_e$ forces both ends of each edge excluded, since an active matching edge would have odd endpoint degrees.
+\end{proof}
+For fixed $d$ this also gives an evaluation spanning set. Enumerate exclusion sets of size at most $2d$. For each, solve the homogeneous system on the $y$ variables by elimination. Take sums of at most $d$ vectors of a basis, including the empty sum. In basis coordinates the polynomial still has degree at most $d$, so the preceding support argument shows that these points detect every nonzero restriction. For $m=|U|+|F|$, there are at most $(m+1)^{3d}$ candidate points for $d\ge1$ by padding ordered choices with a dummy symbol. Elimination and point construction add polynomial overhead per choice. For $d=0$ the all-originals point with $y=0$ suffices.
+
+\section{A cubic outside the static space}
+A graph of maximum degree three imposes a simple restriction on feasible supports. This helps explain why checking vanishing can be easier than deriving an identity.
+
+\begin{lemma}\label{le:witness}
+If $\Delta(G)\le3$, a cubic vanishes on $X_G$ if and only if it vanishes on independent sets of size at most three, on induced cycles, and on each induced cycle together with a vertex outside it having no neighbor on it.
+\end{lemma}
+\begin{proof}
+Every listed set is feasible. Conversely the independent-set tests eliminate all monomials with independent support. A feasible induced graph has degrees zero or two, so its components are isolated vertices and induced cycles. A surviving monomial meeting more than one component consists of an edge in a cycle $C$ and one vertex $w$ of another component. For fixed $C,w$ their total contribution is $P(C\cup\{w\})+P(C)$, because independent terms are gone. Summing over cycles and outside selected vertices counts each such triple once. Internal contributions are the individual cycle values. All vanish by hypothesis.
+\end{proof}
+The number of induced cycles need not be small. The next example allows a direct exhaustive test.
+
+\begin{theorem}\label{th:ladder}
+Let $G$ be the ten-cycle on vertices $1,\ldots,10$ with the five opposite pairs joined. Then
+\[
+ P=x_1x_4x_{10}+x_2x_3x_4+x_2x_3x_6
+ \quad\text{belongs to }\Id_3(X_G)\setm S(G).
+\]
+\end{theorem}
+\begin{proof}
+Here is a finite certificate with all its tests. Use the mask convention of Theorem~\ref{th:sharp}. Write $\rho(s)$ for the least of the ten cyclic rotations of a ten-bit mask. On monomials of degree at most four define the linear functional $\lambda(x_S)=[\rho(S)\in B]$, with
+\[
+ B=\{7,13,23,29,35,37,39,43,49,51,57,77,83,89,101,105,147,165\}.
+\]
+The target has masks $521,14,38$. Their canonical masks are $19,7,19$, respectively, so $\lambda(P)=1$. The following pseudocode specifies the remaining counts. All additions inside a parity test are in $\F$. The counters themselves are ordinary integers.
+\begin{quote}\small
+For each of the $2^{10}$ subsets $S$ test $|N(i)\cap S|\equiv0\pmod 2$ for every $i\in S$, where $N(i)=\{i-1,i+1,i+5\}$ with indices cyclic. Count the passing sets and among these count those containing an odd number of the three target masks. The counts are $108$ and $0$.
+
+For each $i$ and each subset $T$ of size at most two compute
+$\sum_{j\in N(i)}[\rho(T\cup\{i,j\})\in B]$ modulo two.
+Of $10(1+10+45)=560$ tests, zero return one.
+\end{quote}
+The first count test gives vanishing. The second calculates $\lambda(x_Tq_i)$, since multiplication of squarefree monomials takes union of their supports. Thus $\lambda$ annihilates $W(G)$ and separates $P$. The supplement verifies both loops by kernel reduction and proves the span implication by induction on binary sums.
+\end{proof}
+
+\paragraph{What happens under iteration?}
+Write $U=R_{\le3}$, $L_0=\Span\{q_v\}$, and compare the two updates
+\[
+ \mathcal A(L)= L+\sum_i((x_i L)\cap U),
+ \qquad \mathcal B(L)=\left(L+\sum_i x_i L\right)\cap U.
+\]
+All products are reduced in $R$. In $\mathcal B$ quartics from different variables can cancel. Each iteration preserves vanishing, and dimensions cannot increase indefinitely. Table~\ref{ta:ranks} reports exact binary elimination for the graph of Theorem~\ref{th:ladder}. These counts are supplementary computations, independent of the separation proof.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\hline
+Space & Dimension & Contains $P$\\ \hline
+$L_0$ &9& No\\
+$\mathcal A(L_0)=\mathcal B(L_0)$ &79& No\\
+$S(G)=\mathcal B^2(L_0)$ &80& No\\
+$\mathcal B^3(L_0)=\Id_3(X_G)$ &81& Yes\\ \hline
+\end{tabular}
+\caption{The single-variable update stabilizes at dimension 79.}\label{ta:ranks}
+\end{table}
+
+For replication, order monomials by increasing degree and eliminate using the highest nonzero coordinate as pivot. Rows with pivot of degree at most three span the intersection with $U$, because a combination using a higher pivot retains its largest such pivot. There are 176 cubic-or-lower coordinates and evaluation rank 95. The full static rank is 279 and the rank in the quartic projection is 199, giving $279-199=80$. The equality $\mathcal B^2(L_0)=S(G)$ follows directly since the first update creates no quartics. Testing the rank after adjoining $P$ detects membership. The example leaves open whether the iterated $\mathcal B$ update always recovers the cubic kernel.
+
+\section{Verification and scope}
+The supplement includes proofs in Lean 4.19.0 and exact finite computations in Python. The Mathlib development identifies the Boolean polynomial quotient with functions on the binary cube. It represents degree at most $d$ by sums of squarefree monomials with at most $d$ factors. In Theorem~\ref{th:order}, \texttt{uniform} and \texttt{selector\_inverse} use the same coefficient function. Inactive indices carry an identity block in the system matrix and zero rows and columns in the padded inverse. The proof of \texttt{sharp\_matrix} in Theorem~\ref{th:sharp} sums the permutation expansion of each matrix minor directly over the block choices.
+
+For Proposition~\ref{pr:quadratic}, \texttt{quadratic} derives vertex potentials from the vanishing condition and \texttt{moment\_rank} computes the rank. The proof of \texttt{subdivision} for Theorem~\ref{th:sub} separates active variables $z_e$ from inactive variables $y_e-z_e$ and uses linear projections onto incidence kernels. The proofs of \texttt{exclusion} and \texttt{matching\_sharp} give the bound and its sharpness in Theorem~\ref{th:exclude}. The accompanying notes describe these alternative proofs.
+
+The standard-library development checks the finite certificate of Theorem~\ref{th:ladder} in a mask representation. The two developments are audited separately. Formal verification covers the indicated statements and representations. It does not extend to every statement of the manuscript, including the generating-polynomial corollary, the running-time estimates and the general subcubic witness lemma.
+
+The principal moment tests exhaust binary $C,\ell,T,J$ through $n=3$. A separate permutation-based determinant computation tests selectors in the same range. Graph checks exhaust labelled graphs through five vertices for Proposition~\ref{pr:quadratic} and original graphs through four vertices for Theorem~\ref{th:sub}. Finite tests do not establish these universal results.
+
+\paragraph{Disclosure.}
+OpenAI ChatGPT assisted substantially with mathematical exploration, proof development, literature searches, drafting, and the preparation and testing of Lean and Python code.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{ai} J. Ai, Q. Guo, G. Gutin and Y. Zhou.
+Every graph contains an odd induced subgraph with linearly many edges.
+Preprint, 2026. \arx{2611.39564v1}.
+\bibitem{bm} A. Bortolotti and M. Mastrolilli.
+Ideal membership in polynomial calculus: complexity and reductions.
+Preprint, 2026. \arx{2609.28243v1}.
+\bibitem{cgg} A. Chatterjee, S. Ghosh, R. Gurjar and R. Raj.
+Characterizing and testing principal minor equivalence of matrices.
+Preprint, 2024. \arx{2410.01961v1}.
+\bibitem{dz} Q. Deng and C. Zhang.
+Hurwitz stability and real principal-minor detectors for symmetric binary matrices.
+Preprint, 2026. \arx{2611.25715v2}.
+\bibitem{glpt} J. Gouveia, M. Laurent, P.~A. Parrilo and R. Thomas.
+A new semidefinite programming hierarchy for cycles in binary matroids and cuts in graphs.
+\arx{0907.4518}.
+\bibitem{ghz} G. Gutin, Y. Hao and Y. Zhou.
+Weighted counting formula and $2n/21$ lower bound for induced subgraphs with prescribed degree parities.
+Preprint, 2026. \arx{2607.16424v1}.
+\bibitem{jog} P. S. Joglekar.
+The permanent as a sum of read-once determinants.
+Preprint, 2026. \arx{2612.09083v1}.
+\bibitem{mine} I. Minevich.
+Symmetric matrices over $\F$ and the Lights Out problem.
+Preprint, 2012. \arx{1206.2973v1}.
+\end{thebibliography}
+\end{document}
